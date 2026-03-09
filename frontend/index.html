@@ -1,0 +1,4681 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Speak Easy — English Learning Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ============================================================
+   CSS VARIABLES & RESET
+   ============================================================ */
+    :root {
+      --primary: #6B8AFD;
+      --primary-dark: #4F6EF7;
+      --primary-light: #E8EDFF;
+      --primary-bg: #EEF2FF;
+      --accent: #FF6B6B;
+      --text-dark: #1A1A2E;
+      --text-medium: #555577;
+      --text-light: #8888AA;
+      --bg-white: #FFFFFF;
+      --bg-light: #F5F7FF;
+      --bg-gray: #F0F0F5;
+      --border: #E0E4F5;
+      --success: #4CAF50;
+      --error: #FF4444;
+      --shadow-sm: 0 2px 8px rgba(107, 138, 253, 0.12);
+      --shadow-md: 0 4px 20px rgba(107, 138, 253, 0.18);
+      --shadow-lg: 0 8px 40px rgba(107, 138, 253, 0.22);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-xl: 32px;
+      --max-width: 1200px;
+      --sidebar-width: 260px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg-light);
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ============================================================
+   VIEWS SYSTEM
+   ============================================================ */
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    /* ============================================================
+   SPLASH SCREEN
+   ============================================================ */
+    #view-splash {
+      position: fixed;
+      inset: 0;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      animation: splashFade 0.6s ease 1.8s forwards;
+    }
+
+    @keyframes splashFade {
+      to {
+        opacity: 0;
+        pointer-events: none;
+      }
+    }
+
+    .splash-logo {
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.8rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      animation: splashPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes splashPop {
+      from {
+        transform: scale(0.7);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* ============================================================
+   AUTH VIEWS (Signup / Login)
+   ============================================================ */
+    .auth-layout {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-light);
+    }
+
+    @media (max-width: 768px) {
+      .auth-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .auth-hero {
+        display: none;
+      }
+    }
+
+    .auth-hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #8B6FFF 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .auth-hero::before {
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 50%;
+      top: -80px;
+      right: -80px;
+    }
+
+    .auth-hero::after {
+      content: '';
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 50%;
+      bottom: -60px;
+      left: -60px;
+    }
+
+    .auth-hero-logo {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: white;
+      margin-bottom: 16px;
+    }
+
+    .auth-hero-tagline {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 1.1rem;
+      text-align: center;
+      max-width: 280px;
+      line-height: 1.6;
+    }
+
+    .auth-hero-mascot {
+      margin-top: 40px;
+      width: 140px;
+      height: 140px;
+    }
+
+    .auth-form-panel {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+    }
+
+    .auth-form-box {
+      width: 100%;
+      max-width: 420px;
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 40px 36px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .auth-form-box h2 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    .auth-form-box .auth-subtitle {
+      color: var(--text-light);
+      font-size: 0.9rem;
+      margin-bottom: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .input-wrap .input-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-light);
+      font-size: 0.85rem;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 13px 16px 13px 42px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      background: var(--bg-gray);
+      transition: all 0.2s;
+      outline: none;
+    }
+
+    .form-input:not(.has-icon) {
+      padding-left: 16px;
+    }
+
+    .form-input:focus {
+      border-color: var(--primary);
+      background: white;
+      box-shadow: 0 0 0 3px rgba(107, 138, 253, 0.12);
+    }
+
+    .form-input.error {
+      border-color: var(--error);
+    }
+
+    .error-msg {
+      color: var(--error);
+      font-size: 0.8rem;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .error-msg.visible {
+      display: block;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: var(--radius-md);
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 8px;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .social-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 24px 0;
+      color: var(--text-light);
+      font-size: 0.85rem;
+    }
+
+    .social-divider::before,
+    .social-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .social-btns {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .social-btn {
+      flex: 1;
+      padding: 10px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-medium);
+      transition: all 0.2s;
+    }
+
+    .social-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .social-btn .s-icon {
+      font-size: 1.2rem;
+    }
+
+    .auth-switch {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text-light);
+      margin-top: 16px;
+    }
+
+    .auth-switch a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .auth-switch a:hover {
+      text-decoration: underline;
+    }
+
+    /* ============================================================
+   ONBOARDING (Role + Level Selection)
+   ============================================================ */
+    .onboard-layout {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      background: var(--bg-light);
+    }
+
+    .onboard-box {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 48px 40px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: var(--shadow-lg);
+    }
+
+    @media(max-width:600px) {
+      .onboard-box {
+        padding: 32px 24px;
+      }
+    }
+
+    .onboard-back {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 1.2rem;
+      margin-bottom: 28px;
+      transition: all 0.2s;
+    }
+
+    .onboard-back:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .onboard-box h2 {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .onboard-box p {
+      color: var(--text-medium);
+      font-size: 0.95rem;
+      margin-bottom: 28px;
+    }
+
+    .hint-text {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      margin-bottom: 20px;
+    }
+
+    .option-card {
+      width: 100%;
+      padding: 18px 24px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 14px;
+      transition: all 0.2s;
+    }
+
+    .option-card:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .option-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .option-radio {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .option-card.selected .option-radio {
+      border-color: var(--primary);
+      background: var(--primary);
+    }
+
+    .option-card.selected .option-radio::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: white;
+    }
+
+    /* ============================================================
+   MAIN APP LAYOUT
+   ============================================================ */
+    #view-app {
+      display: none;
+      min-height: 100vh;
+    }
+
+    #view-app.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      flex: 1;
+    }
+
+    /* Sidebar (desktop) */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: white;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      z-index: 100;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.3s ease;
+    }
+
+    @media (max-width: 900px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+    }
+
+    .sidebar-logo {
+      padding: 28px 24px 24px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sidebar-logo .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--primary);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.1rem;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: 20px 12px;
+      overflow-y: auto;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-medium);
+      transition: all 0.2s;
+      margin-bottom: 4px;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+    }
+
+    .nav-item:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .nav-item.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    .nav-item .nav-icon {
+      font-size: 1.2rem;
+      width: 24px;
+      text-align: center;
+    }
+
+    .sidebar-user {
+      padding: 16px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .user-avatar-sm {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), #8B6FFF);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 800;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .user-info-sm {
+      overflow: hidden;
+    }
+
+    .user-info-sm .user-name-sm {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .user-info-sm .user-role-sm {
+      font-size: 0.75rem;
+      color: var(--text-light);
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      margin-left: var(--sidebar-width);
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    @media (max-width: 900px) {
+      .main-content {
+        margin-left: 0;
+        padding-bottom: 80px;
+      }
+    }
+
+    /* Top bar (mobile) */
+    .topbar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      background: white;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    @media (max-width: 900px) {
+      .topbar {
+        display: flex;
+      }
+    }
+
+    .topbar-logo {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .hamburger {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.4rem;
+      color: var(--text-dark);
+      padding: 4px;
+    }
+
+    /* Overlay */
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.3);
+      z-index: 99;
+    }
+
+    .sidebar-overlay.open {
+      display: block;
+    }
+
+    /* Bottom nav (mobile) */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      border-top: 1px solid var(--border);
+      padding: 8px 0 12px;
+      z-index: 50;
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    @media (max-width: 900px) {
+      .bottom-nav {
+        display: flex;
+      }
+    }
+
+    .bnav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      padding: 4px 8px;
+      border: none;
+      background: none;
+      color: var(--text-light);
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      transition: color 0.2s;
+    }
+
+    .bnav-item.active {
+      color: var(--primary);
+    }
+
+    .bnav-item .bnav-icon {
+      font-size: 1.4rem;
+    }
+
+    /* ============================================================
+   PAGE CONTENT AREAS
+   ============================================================ */
+    .page {
+      display: none;
+      padding: 28px;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @media (max-width: 600px) {
+      .page {
+        padding: 16px;
+      }
+    }
+
+    /* Page Header */
+    .page-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .page-greeting .greeting-label {
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--primary);
+    }
+
+    .page-greeting .greeting-name {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--text-dark);
+      line-height: 1.1;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .msg-btn {
+      position: relative;
+      background: var(--primary-light);
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: var(--primary);
+      font-size: 0.7rem;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+
+    .msg-btn:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .msg-btn .msg-icon {
+      font-size: 1.4rem;
+    }
+
+    .msg-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: var(--accent);
+      color: white;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      font-size: 0.65rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Hero banner */
+    .hero-banner {
+      background: linear-gradient(135deg, var(--primary-light) 0%, #E0E8FF 100%);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      margin-bottom: 28px;
+      border: 1px solid rgba(107, 138, 253, 0.2);
+    }
+
+    .hero-banner h2 {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .hero-banner h2 span {
+      color: var(--primary);
+    }
+
+    .hero-banner p {
+      color: var(--text-medium);
+      font-size: 0.9rem;
+    }
+
+    /* Search + Filter */
+    .search-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 28px;
+      align-items: center;
+    }
+
+    .search-box {
+      flex: 1;
+      position: relative;
+    }
+
+    .search-box .search-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-light);
+      font-size: 1.1rem;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 13px 16px 13px 46px;
+      border: 2px solid var(--border);
+      border-radius: 50px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem;
+      background: white;
+      color: var(--text-dark);
+      outline: none;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(107, 138, 253, 0.12);
+    }
+
+    .filter-btn {
+      background: white;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-medium);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn .filter-icon {
+      font-size: 1.2rem;
+    }
+
+    /* Mentor Cards */
+    .mentor-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .mentor-card {
+      background: white;
+      border-bottom: 2px solid var(--primary-light);
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .mentor-card:first-child {
+      border-radius: var(--radius-md) var(--radius-md) 0 0;
+    }
+
+    .mentor-card:last-child {
+      border-radius: 0 0 var(--radius-md) var(--radius-md);
+      border-bottom: none;
+    }
+
+    .mentor-card:only-child {
+      border-radius: var(--radius-md);
+      border-bottom: none;
+    }
+
+    .mentor-card:hover {
+      background: var(--primary-light);
+    }
+
+    .mentor-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--primary-light);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      overflow: hidden;
+    }
+
+    .mentor-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .mentor-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .mentor-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-dark);
+      margin-bottom: 3px;
+    }
+
+    .mentor-sub {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      margin-bottom: 10px;
+    }
+
+    .mentor-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.82rem;
+      color: var(--text-medium);
+      font-weight: 600;
+    }
+
+    .meta-icon {
+      font-size: 1rem;
+    }
+
+    .book-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 10px 20px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .book-btn:hover {
+      background: var(--primary-dark);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* No results */
+    .no-results {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-light);
+      display: none;
+    }
+
+    .no-results.visible {
+      display: block;
+    }
+
+    .no-results .nr-icon {
+      font-size: 3rem;
+      margin-bottom: 12px;
+    }
+
+    /* ============================================================
+   FILTER MODAL
+   ============================================================ */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 200;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    @media(min-width: 600px) {
+      .modal-overlay {
+        align-items: center;
+      }
+    }
+
+    .filter-modal {
+      background: white;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      padding: 28px 24px 36px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 85vh;
+      overflow-y: auto;
+      animation: slideUp 0.3s ease;
+    }
+
+    @media(min-width:600px) {
+      .filter-modal {
+        border-radius: var(--radius-lg);
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(40px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .filter-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .filter-header h3 {
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    .filter-close {
+      background: var(--bg-gray);
+      border: none;
+      cursor: pointer;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: var(--text-medium);
+    }
+
+    .filter-section {
+      margin-bottom: 24px;
+    }
+
+    .filter-section h4 {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .level-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0;
+    }
+
+    .level-col {}
+
+    .level-col-title {
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--text-medium);
+      margin-bottom: 10px;
+    }
+
+    .level-cb-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .level-cb-row label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .level-cb-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .range-slider-wrap {
+      position: relative;
+      margin-top: 12px;
+    }
+
+    .range-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-medium);
+      margin-bottom: 8px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      height: 6px;
+      cursor: pointer;
+    }
+
+    .filter-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .btn-reset {
+      flex: 1;
+      padding: 13px;
+      background: var(--bg-gray);
+      border: none;
+      border-radius: var(--radius-md);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-medium);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-reset:hover {
+      background: var(--border);
+    }
+
+    .btn-apply {
+      flex: 1;
+      padding: 13px;
+      background: var(--primary);
+      border: none;
+      border-radius: var(--radius-md);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: white;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-apply:hover {
+      background: var(--primary-dark);
+    }
+
+    /* ============================================================
+   MENTOR DETAIL PAGE
+   ============================================================ */
+    .mentor-detail-page .mentor-hero {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      background: linear-gradient(135deg, var(--primary-light), #C5D0FF);
+      margin-bottom: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mentor-detail-card {
+      background: white;
+      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+
+    .cert-badge {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50px;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .stars {
+      color: #FFB800;
+      letter-spacing: 2px;
+    }
+
+    .rating-text {
+      color: var(--text-medium);
+      font-size: 0.9rem;
+    }
+
+    .about-section {
+      margin-top: 16px;
+    }
+
+    .about-section h4 {
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .about-section p {
+      color: var(--text-medium);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .read-more-btn {
+      color: var(--primary);
+      background: none;
+      border: none;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      padding: 0;
+      margin-top: 4px;
+    }
+
+    .students-row {
+      margin-top: 16px;
+    }
+
+    .students-row h4 {
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .student-avatars {
+      display: flex;
+      align-items: center;
+    }
+
+    .student-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), #8B6FFF);
+      border: 2px solid white;
+      margin-right: -10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: white;
+      font-weight: 700;
+    }
+
+    .student-count-badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: 50px;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-left: 18px;
+    }
+
+    /* ============================================================
+   BOOKING PAGE
+   ============================================================ */
+    .booking-page .booking-hero {
+      height: 200px;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      background: linear-gradient(135deg, var(--primary-light), #C5D0FF);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .booking-back {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      width: 36px;
+      height: 36px;
+      background: white;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: var(--text-dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .booking-card {
+      background: white;
+      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .slot-legend {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-medium);
+    }
+
+    .legend-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+    }
+
+    .legend-dot.booked {
+      background: var(--bg-gray);
+      border: 1px solid var(--border);
+    }
+
+    .legend-dot.available {
+      border: 2px solid var(--primary);
+    }
+
+    .legend-dot.selected {
+      background: var(--primary);
+    }
+
+    .day-selector {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .day-btn {
+      padding: 8px 16px;
+      border: 2px solid var(--border);
+      border-radius: 50px;
+      background: white;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-medium);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .day-btn.active {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .slot-btn {
+      padding: 12px 8px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-gray);
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-light);
+      cursor: not-allowed;
+      text-align: center;
+      transition: all 0.2s;
+    }
+
+    .slot-btn.available {
+      background: white;
+      border-color: var(--primary);
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    .slot-btn.available:hover {
+      background: var(--primary-light);
+    }
+
+    .slot-btn.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+      cursor: pointer;
+    }
+
+    /* ============================================================
+   PAYMENT PAGE
+   ============================================================ */
+    .payment-method-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      margin-bottom: 12px;
+      background: white;
+      transition: all 0.2s;
+    }
+
+    .payment-method-item:hover {
+      border-color: var(--primary);
+    }
+
+    .payment-method-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .payment-radio {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      margin-left: auto;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .payment-method-item.selected .payment-radio {
+      border-color: var(--primary);
+      background: var(--primary);
+    }
+
+    .payment-method-item.selected .payment-radio::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: white;
+    }
+
+    .payment-icon-wrap {
+      font-size: 1.6rem;
+    }
+
+    .payment-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .card-visual {
+      background: linear-gradient(135deg, #6B8AFD, #8B6FFF);
+      border-radius: var(--radius-md);
+      padding: 24px 20px;
+      color: white;
+      margin-bottom: 20px;
+    }
+
+    .card-chip {
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+    }
+
+    .card-number {
+      font-size: 1.1rem;
+      letter-spacing: 4px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .card-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .card-holder {
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+
+    .card-holder-name {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .card-brand {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      border-top: 1px solid var(--border);
+      margin-top: 8px;
+    }
+
+    .total-label {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .total-amount {
+      font-weight: 900;
+      font-size: 1.4rem;
+      color: var(--primary);
+    }
+
+    /* Success Screen */
+    .success-screen {
+      text-align: center;
+      padding: 48px 24px;
+      background: white;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .success-char {
+      font-size: 8rem;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .success-screen h2 {
+      font-size: 2rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .success-screen p {
+      color: var(--text-medium);
+      font-size: 1rem;
+      margin-bottom: 28px;
+    }
+
+    .confetti-dot {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      animation: confettiFall 2s ease forwards;
+      pointer-events: none;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        opacity: 1;
+        transform: translateY(0) rotate(0);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateY(60px) rotate(360deg);
+      }
+    }
+
+    /* ============================================================
+   GAMES PAGE
+   ============================================================ */
+    .game-select-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .game-item {
+      background: white;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: left;
+    }
+
+    .game-item:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: var(--shadow-md);
+    }
+
+    .game-item-icon {
+      font-size: 2rem;
+    }
+
+    .game-item-info {
+      flex: 1;
+    }
+
+    .game-item-info h4 {
+      font-weight: 800;
+      font-size: 1rem;
+      margin-bottom: 2px;
+    }
+
+    .game-item-info p {
+      font-size: 0.82rem;
+      color: var(--text-light);
+    }
+
+    /* Reading Game */
+    .reading-game-area {
+      background: white;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .reading-text-area {
+      padding: 28px;
+      font-size: 0.95rem;
+      line-height: 1.9;
+      color: var(--text-dark);
+      border-bottom: 1px solid var(--border);
+      max-height: 340px;
+      overflow-y: auto;
+    }
+
+    .reading-text-area .highlight-q {
+      background: #FFF3A3;
+      border-radius: 3px;
+      padding: 1px 2px;
+    }
+
+    .reading-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 16px;
+      background: var(--bg-light);
+    }
+
+    .rc-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: var(--text-medium);
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      transition: color 0.2s;
+    }
+
+    .rc-btn:hover {
+      color: var(--primary);
+    }
+
+    .rc-btn .rc-icon {
+      font-size: 1.6rem;
+    }
+
+    .play-btn-main {
+      width: 52px;
+      height: 52px;
+      background: var(--primary);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.3rem;
+      transition: all 0.2s;
+      box-shadow: var(--shadow-md);
+    }
+
+    .play-btn-main:hover {
+      background: var(--primary-dark);
+      transform: scale(1.05);
+    }
+
+    /* Sentence Forming Game */
+    .sf-game-area {
+      background: linear-gradient(180deg, #EEF2FF 0%, #E0E8FF 100%);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      min-height: 400px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .sf-mascot-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .speeko-mascot {
+      width: 64px;
+      height: 80px;
+      flex-shrink: 0;
+    }
+
+    .sf-sentence {
+      flex: 1;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .sf-blank {
+      display: inline-block;
+      min-width: 80px;
+      border-bottom: 3px solid var(--primary);
+      padding: 2px 8px;
+      background: rgba(107, 138, 253, 0.15);
+      border-radius: 6px;
+      color: var(--primary);
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .sf-options-box {
+      background: white;
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .sf-option {
+      padding: 10px 20px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+
+    .sf-option:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .sf-option.used {
+      background: var(--bg-gray);
+      color: var(--text-light);
+      cursor: not-allowed;
+    }
+
+    .sf-submit {
+      background: white;
+      border: 3px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      width: 100%;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--primary);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .sf-submit:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* Writing Game */
+    .writing-game-area {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 0;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .wg-prompt-area {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 24px;
+    }
+
+    .wg-prompt-text {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.5;
+    }
+
+    .wg-response-area {
+      padding: 0 24px 24px;
+    }
+
+    .wg-user-bubble {
+      background: var(--primary-light);
+      border-radius: var(--radius-md) var(--radius-md) var(--radius-md) 4px;
+      padding: 16px 20px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+    }
+
+    .wg-ai-feedback {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .wg-ai-text {
+      font-size: 0.9rem;
+      color: var(--text-medium);
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .wg-input-zone {
+      border-top: 2px solid var(--primary-light);
+      padding: 16px 20px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .wg-textarea {
+      width: 100%;
+      border: 2px solid var(--primary-light);
+      border-radius: var(--radius-md);
+      padding: 14px 100px 14px 16px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.9rem;
+      resize: none;
+      min-height: 100px;
+      outline: none;
+      color: var(--text-dark);
+      transition: border-color 0.2s;
+    }
+
+    .wg-textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .wg-action-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .wg-mic-btn,
+    .wg-send-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      background: var(--primary-light);
+      border: none;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      cursor: pointer;
+      font-size: 1.2rem;
+      color: var(--primary);
+      transition: all 0.2s;
+    }
+
+    .wg-send-btn {
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+    }
+
+    .wg-mic-btn:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .wg-send-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .wg-btn-label {
+      font-size: 0.6rem;
+      font-weight: 700;
+    }
+
+    /* Congrats Screen */
+    .congrats-screen {
+      background: var(--primary);
+      border-radius: var(--radius-lg);
+      padding: 48px 24px;
+      text-align: center;
+      color: white;
+    }
+
+    .congrats-mascot {
+      font-size: 5rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .congrats-screen h3 {
+      font-size: 1.8rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .congrats-screen p {
+      font-size: 1rem;
+      opacity: 0.9;
+      margin-bottom: 24px;
+    }
+
+    .congrats-next-btn {
+      background: white;
+      color: var(--primary);
+      border: none;
+      border-radius: 50px;
+      padding: 12px 32px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: absolute;
+      top: 20px;
+      right: 20px;
+    }
+
+    .congrats-next-btn:hover {
+      background: var(--primary-light);
+    }
+
+    /* ============================================================
+   COMMUNITY PAGE
+   ============================================================ */
+    .community-locked {
+      text-align: center;
+      padding: 60px 24px;
+      background: white;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .community-lock-icon {
+      font-size: 4rem;
+      margin-bottom: 16px;
+    }
+
+    .community-locked h3 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .community-locked p {
+      color: var(--text-medium);
+      margin-bottom: 28px;
+    }
+
+    .community-joined {
+      display: none;
+      background: white;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .community-joined.visible {
+      display: block;
+    }
+
+    .community-header {
+      background: linear-gradient(135deg, var(--primary), #8B6FFF);
+      padding: 28px 24px;
+      color: white;
+    }
+
+    .community-header h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .community-header p {
+      opacity: 0.85;
+      font-size: 0.9rem;
+    }
+
+    .community-posts {
+      padding: 20px;
+    }
+
+    .community-post {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .community-post:last-child {
+      border-bottom: none;
+    }
+
+    .post-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .post-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), #8B6FFF);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .post-author-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .post-time {
+      font-size: 0.75rem;
+      color: var(--text-light);
+    }
+
+    .post-content {
+      font-size: 0.9rem;
+      color: var(--text-medium);
+      line-height: 1.6;
+    }
+
+    .post-actions {
+      display: flex;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .post-action-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-light);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.2s;
+    }
+
+    .post-action-btn:hover {
+      color: var(--primary);
+    }
+
+    /* ============================================================
+   PROFILE PAGE
+   ============================================================ */
+    .profile-page {
+      background: white;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .profile-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .profile-header-bar h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .settings-btn {
+      background: var(--bg-gray);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      color: var(--text-medium);
+      font-size: 0.7rem;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+
+    .settings-btn:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .settings-btn .s-icon {
+      font-size: 1.3rem;
+    }
+
+    .profile-info {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .profile-avatar-lg {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), #8B6FFF);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .profile-name-lg {
+      font-size: 1.5rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .profile-email-lg {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      margin-bottom: 14px;
+    }
+
+    .edit-profile-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 9px 24px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .edit-profile-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .profile-menu {
+      padding: 12px 0;
+    }
+
+    .profile-menu-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 24px;
+      cursor: pointer;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      transition: background 0.2s;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .profile-menu-item:last-child {
+      border-bottom: none;
+    }
+
+    .profile-menu-item:hover {
+      background: var(--bg-light);
+    }
+
+    .profile-menu-item .pmi-icon {
+      font-size: 1.2rem;
+      width: 24px;
+      text-align: center;
+    }
+
+    .profile-menu-item .pmi-chevron {
+      margin-left: auto;
+      color: var(--text-light);
+    }
+
+    .pmi-logout {
+      color: var(--error) !important;
+    }
+
+    .pmi-logout .pmi-icon {
+      color: var(--error);
+    }
+
+    /* Edit Profile Modal */
+    .edit-profile-modal {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      max-width: 480px;
+      width: 100%;
+      animation: slideUp 0.3s ease;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .modal-title-row h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    /* Mentor Dashboard */
+    .mentor-dash-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .create-class-area {
+      text-align: center;
+      padding: 48px 24px;
+      background: white;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .create-class-area h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 40px;
+    }
+
+    .create-class-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 16px 32px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .create-class-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .class-option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .class-option-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      background: white;
+      transition: all 0.2s;
+    }
+
+    .class-option-item:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .co-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .co-text {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text-dark);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      z-index: 9000;
+      opacity: 0;
+      transition: all 0.3s;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Streak badge */
+    .streak-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      background: var(--bg-gray);
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+    }
+
+    .streak-fire {
+      font-size: 1.4rem;
+    }
+
+    .streak-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-medium);
+    }
+
+    /* Books (Reading) */
+    .books-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media(max-width:500px) {
+      .books-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .book-card {
+      background: white;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .book-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .book-cover {
+      height: 130px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+
+    .book-info {
+      padding: 12px;
+    }
+
+    .book-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    .book-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .start-reading-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 7px 14px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .start-reading-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .book-time {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      font-weight: 600;
+    }
+
+    /* Speeko meet */
+    .speeko-intro {
+      text-align: center;
+      padding: 48px 24px;
+      background: white;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .speeko-intro .meet-title {
+      font-size: 2.5rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .speeko-intro .meet-title span {
+      color: var(--primary);
+    }
+
+    .speeko-mascot-lg {
+      font-size: 7rem;
+      display: block;
+      margin: 20px auto;
+    }
+
+    .speeko-intro h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .speeko-intro p {
+      color: var(--primary);
+      font-size: 0.9rem;
+      margin-bottom: 28px;
+      max-width: 300px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 500px) {
+      .slots-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .books-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .level-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+        font-size: 0.82rem;
+      }
+
+      .mentor-card {
+        padding: 14px 16px;
+      }
+
+      .mentor-avatar {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+      }
+    }
+
+    /* Loading spinner */
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Page transitions */
+    .page {
+      animation: pageFade 0.25s ease;
+    }
+
+    @keyframes pageFade {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Mentor detail back btn */
+    .detail-back-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: white;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      font-size: 1rem;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s;
+      justify-content: center;
+    }
+
+    .detail-back-btn:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* Section title */
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title span {
+      color: var(--primary);
+    }
+
+    /* Profile view in modal */
+    .profile-sub-view {
+      display: none;
+    }
+
+    .profile-sub-view.active {
+      display: block;
+    }
+
+    .data-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 16px;
+    }
+
+    .data-row label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .data-row .data-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+     SPLASH
+     ============================================================ -->
+  <div id="view-splash">
+    <div class="splash-logo">🎙️ Speak easy</div>
+  </div>
+
+  <!-- ============================================================
+     AUTH - SIGNUP
+     ============================================================ -->
+  <div id="view-signup" class="view">
+    <div class="auth-layout">
+      <div class="auth-hero">
+        <div class="auth-hero-logo">🎙️ Speak easy</div>
+        <p class="auth-hero-tagline">Master English with expert mentors & AI-powered learning games</p>
+        <div class="auth-hero-mascot" style="font-size:5rem;text-align:center;">🤖</div>
+      </div>
+      <div class="auth-form-panel">
+        <div class="auth-form-box">
+          <h2>Create your account</h2>
+          <p class="auth-subtitle">Join thousands of learners today</p>
+          <div class="form-group">
+            <label>Enter your name</label>
+            <div class="input-wrap">
+              <input type="text" id="signup-name" class="form-input" placeholder="Enter your name">
+            </div>
+            <div class="error-msg" id="signup-name-err">Please enter your name</div>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <div class="input-wrap">
+              <input type="email" id="signup-email" class="form-input" placeholder="Enter your email">
+            </div>
+            <div class="error-msg" id="signup-email-err">Please enter a valid email</div>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <div class="input-wrap">
+              <input type="password" id="signup-password" class="form-input" placeholder="Enter your password">
+            </div>
+            <div class="error-msg" id="signup-pass-err">Password must be at least 6 characters</div>
+          </div>
+          <button class="btn-primary" id="signup-btn">Submit</button>
+          <div class="social-divider">or continue with</div>
+          <div class="social-btns">
+            <button class="social-btn" onclick="socialLogin('Facebook')"><span class="s-icon">🔵</span>
+              Facebook</button>
+            <button class="social-btn" onclick="socialLogin('Google')"><span class="s-icon">🔴</span> Google</button>
+            <button class="social-btn" onclick="socialLogin('Instagram')"><span class="s-icon">🟣</span>
+              Instagram</button>
+          </div>
+          <div class="auth-switch">Already have an account? <a onclick="showView('view-login')">Login</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+     AUTH - LOGIN
+     ============================================================ -->
+  <div id="view-login" class="view">
+    <div class="auth-layout">
+      <div class="auth-hero">
+        <div class="auth-hero-logo">🎙️ Speak easy</div>
+        <p class="auth-hero-tagline">Welcome back! Continue your English learning journey.</p>
+        <div style="font-size:5rem;text-align:center;margin-top:40px;">🤖</div>
+      </div>
+      <div class="auth-form-panel">
+        <div class="auth-form-box">
+          <h2>Welcome back</h2>
+          <p class="auth-subtitle">Sign in to your account</p>
+          <div class="form-group">
+            <label>Email</label>
+            <div class="input-wrap">
+              <input type="email" id="login-email" class="form-input" placeholder="Enter your email">
+            </div>
+            <div class="error-msg" id="login-email-err">Please enter your email</div>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <div class="input-wrap">
+              <input type="password" id="login-password" class="form-input" placeholder="Enter your password">
+            </div>
+            <div class="error-msg" id="login-pass-err">Invalid email or password</div>
+          </div>
+          <button class="btn-primary" id="login-btn">Log in</button>
+          <div class="social-divider">or continue with</div>
+          <div class="social-btns">
+            <button class="social-btn" onclick="socialLogin('Facebook')"><span class="s-icon">🔵</span>
+              Facebook</button>
+            <button class="social-btn" onclick="socialLogin('Google')"><span class="s-icon">🔴</span> Google</button>
+          </div>
+          <div class="auth-switch">Don't have an account? <a onclick="showView('view-signup')">Sign up</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+     ONBOARDING - ROLE SELECT
+     ============================================================ -->
+  <div id="view-role" class="view">
+    <div class="onboard-layout">
+      <div class="onboard-box">
+        <button class="onboard-back" onclick="showView('view-signup')">←</button>
+        <h2>Who you are?</h2>
+        <p>Are you <strong>Student</strong> or <strong>Mentor</strong>?</p>
+        <div class="hint-text">(Select Any one)</div>
+        <button class="option-card" id="role-student" onclick="selectRole('student')">
+          <span>Student</span><span class="option-radio" id="role-student-radio"></span>
+        </button>
+        <button class="option-card" id="role-mentor" onclick="selectRole('mentor')">
+          <span>Mentor</span><span class="option-radio" id="role-mentor-radio"></span>
+        </button>
+        <button class="btn-primary" onclick="submitRole()">Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+     ONBOARDING - LEVEL SELECT
+     ============================================================ -->
+  <div id="view-level" class="view">
+    <div class="onboard-layout">
+      <div class="onboard-box">
+        <button class="onboard-back" onclick="showView('view-role')">←</button>
+        <h2>Hey Learner's</h2>
+        <p>Select your english proficiency level</p>
+        <div class="hint-text">(Select Any one)</div>
+        <button class="option-card" id="level-beginner" onclick="selectLevel('beginner')">
+          <span>Beginner</span><span class="option-radio" id="level-beginner-radio"></span>
+        </button>
+        <button class="option-card" id="level-intermediate" onclick="selectLevel('intermediate')">
+          <span>Intermediate</span><span class="option-radio" id="level-intermediate-radio"></span>
+        </button>
+        <button class="option-card" id="level-advance" onclick="selectLevel('advance')">
+          <span>Advance</span><span class="option-radio" id="level-advance-radio"></span>
+        </button>
+        <button class="btn-primary" onclick="submitLevel()">Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+     MAIN APP
+     ============================================================ -->
+  <div id="view-app" class="view">
+
+    <!-- Sidebar overlay -->
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">🎙️</div> Speak easy
+      </div>
+      <div class="sidebar-nav" id="sidebar-nav-student">
+        <button class="nav-item active" onclick="navTo('home')" data-page="home"><span class="nav-icon">🏠</span>
+          Home</button>
+        <button class="nav-item" onclick="navTo('games')" data-page="games"><span class="nav-icon">🎮</span>
+          Games</button>
+        <button class="nav-item" onclick="navTo('community')" data-page="community"><span class="nav-icon">👥</span>
+          Community</button>
+        <button class="nav-item" onclick="navTo('profile')" data-page="profile"><span class="nav-icon">👤</span>
+          Profile</button>
+      </div>
+      <div class="sidebar-nav" id="sidebar-nav-mentor" style="display:none;">
+        <button class="nav-item active" onclick="navTo('mentor-home')" data-page="mentor-home"><span
+            class="nav-icon">🏠</span> Home</button>
+        <button class="nav-item" onclick="navTo('mentor-dash')" data-page="mentor-dash"><span class="nav-icon">📊</span>
+          Dashboard</button>
+        <button class="nav-item" onclick="navTo('community')" data-page="community"><span class="nav-icon">👥</span>
+          Community</button>
+        <button class="nav-item" onclick="navTo('profile')" data-page="profile"><span class="nav-icon">👤</span>
+          Profile</button>
+      </div>
+      <div class="sidebar-user" onclick="navTo('profile')">
+        <div class="user-avatar-sm" id="sidebar-avatar">M</div>
+        <div class="user-info-sm">
+          <div class="user-name-sm" id="sidebar-name">Mithun</div>
+          <div class="user-role-sm" id="sidebar-role">Student · Beginner</div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Top bar mobile -->
+    <div class="topbar">
+      <button class="hamburger" onclick="openSidebar()">☰</button>
+      <div class="topbar-logo">🎙️ Speak easy</div>
+      <div style="width:32px"></div>
+    </div>
+
+    <!-- Main content -->
+    <main class="main-content">
+
+      <!-- ===== HOME PAGE (Student) ===== -->
+      <div class="page active" id="page-home">
+        <div class="page-header">
+          <div class="page-greeting">
+            <div class="greeting-label">Welcome</div>
+            <div class="greeting-name" id="home-user-name">Mithun</div>
+          </div>
+          <div class="header-actions">
+            <button class="msg-btn" onclick="showToast('📬 You have 1 new message!')">
+              <span class="msg-icon">📩</span>
+              <span>Message</span>
+              <span class="msg-badge">1</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-banner">
+          <h2>Find Your <span>Mentor</span></h2>
+          <p>According to your skill level</p>
+        </div>
+
+        <div class="search-row">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="mentor-search" class="search-input" placeholder="Search your mentor"
+              oninput="filterMentors()">
+          </div>
+          <button class="filter-btn" onclick="openFilterModal()">
+            <span class="filter-icon">⚙️</span>
+            <span>Filter</span>
+          </button>
+        </div>
+
+        <div id="mentor-list" class="mentor-list"></div>
+        <div id="no-results" class="no-results">
+          <div class="nr-icon">🔍</div>
+          <p>No mentors found matching your search</p>
+        </div>
+      </div>
+
+      <!-- ===== MENTOR DETAIL ===== -->
+      <div class="page" id="page-mentor-detail">
+        <div style="margin-bottom:16px; display:flex; align-items:center; gap:12px;">
+          <button class="detail-back-btn" onclick="navTo('home')">←</button>
+          <span style="font-weight:700; color:var(--text-medium);">Back to mentors</span>
+        </div>
+        <div class="mentor-detail-page">
+          <div class="mentor-hero" id="detail-hero">👩‍🏫</div>
+          <div class="mentor-detail-card">
+            <span class="cert-badge">Certification</span>
+            <h2 id="detail-title" style="font-size:1.4rem; font-weight:900; margin-bottom:4px;"></h2>
+            <p id="detail-sub" style="color:var(--text-light); font-size:0.9rem; margin-bottom:8px;"></p>
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:16px;">
+              <span class="stars">★★★★★</span>
+              <span id="detail-rating" class="rating-text"></span>
+            </div>
+            <div class="about-section">
+              <h4>About this class</h4>
+              <p id="detail-about-short"></p>
+              <p id="detail-about-full" style="display:none;"></p>
+              <button class="read-more-btn" id="read-more-btn" onclick="toggleReadMore()">Read more</button>
+            </div>
+            <div class="students-row">
+              <h4>Students story</h4>
+              <div style="display:flex; align-items:center;">
+                <div class="student-avatars" id="detail-avatars"></div>
+                <span class="student-count-badge" id="detail-count"></span>
+              </div>
+            </div>
+          </div>
+          <button class="btn-primary" style="margin-top:0;" onclick="goToBooking()">📅 Book a Class</button>
+        </div>
+      </div>
+
+      <!-- ===== BOOKING PAGE ===== -->
+      <div class="page" id="page-booking">
+        <div style="margin-bottom:16px; display:flex; align-items:center; gap:12px;">
+          <button class="detail-back-btn" onclick="navToMentorDetail()">←</button>
+          <span style="font-weight:700; color:var(--text-medium);">Select Appointment</span>
+        </div>
+        <div class="booking-page">
+          <div class="booking-hero" id="booking-hero">👩‍🏫</div>
+          <div class="booking-card">
+            <h3 style="font-weight:900; margin-bottom:4px;" id="booking-mentor-name"></h3>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+              <h4 style="font-weight:800; color:var(--text-dark);">Available Time</h4>
+              <div class="slot-legend">
+                <div class="legend-item">
+                  <div class="legend-dot booked"></div> Booked
+                </div>
+                <div class="legend-item">
+                  <div class="legend-dot available"></div> Available
+                </div>
+              </div>
+            </div>
+            <div class="day-selector">
+              <button class="day-btn active" onclick="selectDay(this, 'today')">Today</button>
+              <button class="day-btn" onclick="selectDay(this, 'tomorrow')">Tomorrow</button>
+              <button class="day-btn" onclick="selectDay(this, 'day3')">Sat, Apr 26</button>
+            </div>
+            <div class="slots-grid" id="slots-grid"></div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <div class="input-wrap">
+                <span class="input-icon">✉️</span>
+                <input type="email" id="booking-email" class="form-input" placeholder="Your email">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Phone number</label>
+              <div class="input-wrap">
+                <span class="input-icon">📞</span>
+                <input type="text" id="booking-phone" class="form-input" placeholder="+1234567890">
+              </div>
+            </div>
+            <div
+              style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:8px;">
+              <div>
+                <div style="font-weight:800;">Appointment Date and time</div>
+                <div id="selected-slot-display"
+                  style="color:var(--primary); font-weight:700; font-size:0.9rem; display:flex; align-items:center; gap:6px; margin-top:4px;">
+                  <span>✅</span> <span>No slot selected</span>
+                </div>
+              </div>
+              <div
+                style="border:2px solid var(--primary); border-radius:var(--radius-sm); padding:8px 14px; color:var(--primary); font-weight:800;">
+                Price: ₹<span id="booking-price">250</span>
+              </div>
+            </div>
+            <button class="btn-primary" onclick="goToPayment()">📅 Schedule one to one</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== PAYMENT PAGE ===== -->
+      <div class="page" id="page-payment">
+        <div style="margin-bottom:16px; display:flex; align-items:center; gap:12px;">
+          <button class="detail-back-btn" onclick="navTo('booking')">←</button>
+          <span style="font-weight:800; font-size:1.1rem;">Payment method</span>
+        </div>
+        <div
+          style="background:white; border-radius:var(--radius-lg); padding:24px; box-shadow:var(--shadow-sm); margin-bottom:20px;">
+          <div class="payment-method-item" id="pm-paypal" onclick="selectPayment('paypal')">
+            <div class="payment-icon-wrap">🅿️</div>
+            <div class="payment-name">Pay Pal</div>
+            <div class="payment-radio"></div>
+          </div>
+          <div class="payment-method-item" id="pm-google" onclick="selectPayment('google')">
+            <div class="payment-icon-wrap">🔴</div>
+            <div class="payment-name">Google Pay</div>
+            <div class="payment-radio"></div>
+          </div>
+          <div class="payment-method-item" id="pm-card" onclick="selectPayment('card')">
+            <div class="payment-icon-wrap">💳</div>
+            <div class="payment-name">Credit card</div>
+            <div class="payment-radio"></div>
+          </div>
+
+          <!-- Card form -->
+          <div id="card-form" style="display:none; margin-top:20px;">
+            <div class="card-visual">
+              <div class="card-chip">💳</div>
+              <div class="card-number" id="card-display-number">**** **** **** ****</div>
+              <div class="card-bottom">
+                <div>
+                  <div class="card-holder">Cardholder</div>
+                  <div class="card-holder-name" id="card-display-name">Your Name</div>
+                </div>
+                <div class="card-brand">VISA</div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Card Number</label>
+              <input type="text" id="card-number" class="form-input" placeholder="**** **** **** ****" maxlength="19"
+                oninput="formatCard(this)">
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <div class="form-group">
+                <label>Expiry Date</label>
+                <input type="text" id="card-expiry" class="form-input" placeholder="MM/YY" maxlength="5"
+                  oninput="formatExpiry(this)">
+              </div>
+              <div class="form-group">
+                <label>CVC/CVV</label>
+                <input type="text" id="card-cvc" class="form-input" placeholder="***" maxlength="3">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Cardholder's Name</label>
+              <input type="text" id="card-name" class="form-input" placeholder="Full name"
+                oninput="document.getElementById('card-display-name').textContent = this.value || 'Your Name'">
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; margin-top:4px;">
+              <input type="checkbox" id="save-card"> <label for="save-card"
+                style="font-size:0.85rem; color:var(--text-medium);">Save your card information it is safe</label>
+            </div>
+          </div>
+
+          <div class="total-row">
+            <span class="total-label">Total Amount</span>
+            <span class="total-amount">₹ <span id="payment-total">250</span></span>
+          </div>
+          <button class="btn-primary" onclick="processPay()">Pay</button>
+        </div>
+      </div>
+
+      <!-- ===== PAYMENT SUCCESS ===== -->
+      <div class="page" id="page-payment-success">
+        <div class="success-screen" style="position:relative; overflow:hidden;">
+          <h2>Let's Go 🎉</h2>
+          <span style="font-size:6rem; display:block; margin:20px 0;">🧑‍🎓</span>
+          <div
+            style="width:80px; height:80px; background:var(--primary); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 20px; font-size:2rem; color:white; box-shadow:var(--shadow-md);">
+            ✓</div>
+          <p style="color:var(--primary); font-weight:700; font-size:1.1rem;">Successfully paid 🤩</p>
+          <button class="btn-primary" style="max-width:300px; margin:0 auto; display:block; margin-top:16px;"
+            onclick="navTo('community')">Join mentor community</button>
+        </div>
+      </div>
+
+      <!-- ===== GAMES PAGE ===== -->
+      <div class="page" id="page-games">
+        <div class="page-header">
+          <div class="page-greeting">
+            <div class="greeting-label">Let's play the</div>
+            <div class="greeting-name">Game 🎮</div>
+          </div>
+          <button class="streak-badge" onclick="showToast('🔥 ' + (App.streak||0) + ' day streak!')">
+            <span class="streak-fire">🔥</span>
+            <span class="streak-label" id="streak-count">0 streak</span>
+          </button>
+        </div>
+        <div class="game-select-list">
+          <button class="game-item" onclick="startGame('reading')">
+            <span class="game-item-icon">📚</span>
+            <div class="game-item-info">
+              <h4>Reading</h4>
+              <p>Read texts and answer comprehension questions</p>
+            </div>
+            <span style="color:var(--primary);">›</span>
+          </button>
+          <button class="game-item" onclick="startGame('writing')">
+            <span class="game-item-icon">✍️</span>
+            <div class="game-item-info">
+              <h4>Writing</h4>
+              <p>Write stories and get AI grammar feedback</p>
+            </div>
+            <span style="color:var(--primary);">›</span>
+          </button>
+          <button class="game-item" onclick="startGame('sentence')">
+            <span class="game-item-icon">📝</span>
+            <div class="game-item-info">
+              <h4>Sentence forming</h4>
+              <p>Fill in the blanks with the right words</p>
+            </div>
+            <span style="color:var(--primary);">›</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ===== READING GAME ===== -->
+      <div class="page" id="page-game-reading">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;">
+          <button class="detail-back-btn" onclick="navTo('games')">←</button>
+          <button class="streak-badge" onclick="showToast('🔥 Keep reading to build your streak!')">
+            <span class="streak-fire">🔥</span>
+            <span class="streak-label">Streak</span>
+          </button>
+        </div>
+        <div class="section-title">Choose your Book <span>To Read</span></div>
+        <div class="search-row" style="margin-bottom:20px;">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" placeholder="Search books..." oninput="filterBooks(this.value)">
+          </div>
+          <button class="filter-btn"><span class="filter-icon">⚙️</span><span>Filter</span></button>
+        </div>
+        <div class="section-title" style="font-size:0.95rem; color:var(--text-dark);">Fiction books</div>
+        <div class="books-grid" id="fiction-books"></div>
+        <div class="section-title" style="font-size:0.95rem; color:var(--text-dark); margin-top:24px;">NonFiction books
+        </div>
+        <div class="books-grid" id="nonfiction-books"></div>
+      </div>
+
+      <!-- ===== READING BOOK ===== -->
+      <div class="page" id="page-reading-book">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;">
+          <button class="detail-back-btn" onclick="navTo('game-reading')">←</button>
+          <span style="font-weight:800;" id="reading-book-title">Feathers</span>
+        </div>
+        <div class="reading-game-area">
+          <div class="reading-text-area" id="reading-text-content"></div>
+          <div class="reading-controls">
+            <button class="rc-btn" onclick="readingPage(-1)"><span class="rc-icon">⏮</span>Backward</button>
+            <button class="play-btn-main" id="reading-play-btn" onclick="toggleReadingAudio()"><span
+                id="reading-play-icon">▶</span></button>
+            <button class="rc-btn" onclick="readingPage(1)"><span class="rc-icon">⏭</span>Forward</button>
+          </div>
+          <div style="text-align:center; padding:8px; color:var(--text-light); font-size:0.85rem;"
+            id="reading-page-num">Page 1</div>
+        </div>
+      </div>
+
+      <!-- ===== WRITING GAME - SPEEKO INTRO ===== -->
+      <div class="page" id="page-speeko-intro">
+        <button class="detail-back-btn" onclick="navTo('games')" style="margin-bottom:20px;">←</button>
+        <div class="speeko-intro">
+          <div style="font-size:2.5rem; font-weight:900;">Meet</div>
+          <div style="font-size:2.5rem; font-weight:900; color:var(--primary);">speeko</div>
+          <span class="speeko-mascot-lg">🤖</span>
+          <h3 id="speeko-hi">Hi mithun</h3>
+          <p>i'm speeko AI bot. I will communicate with you and analyze your performance</p>
+          <button class="btn-primary" style="max-width:300px; margin:0 auto; display:block;"
+            onclick="navTo('game-writing')">Let's get started</button>
+        </div>
+      </div>
+
+      <!-- ===== WRITING GAME ===== -->
+      <div class="page" id="page-game-writing">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;">
+          <button class="detail-back-btn" onclick="navTo('speeko-intro')">←</button>
+          <button class="streak-badge"><span class="streak-fire">🔥</span><span
+              class="streak-label">Streak</span></button>
+        </div>
+        <div class="writing-game-area">
+          <div id="wg-chat-area"></div>
+          <div class="wg-input-zone">
+            <textarea id="wg-input" class="wg-textarea" placeholder="Type here..."></textarea>
+            <div class="wg-action-row">
+              <button class="wg-mic-btn" onclick="toggleMic()" title="Voice input">🎤<span
+                  class="wg-btn-label">Mic</span></button>
+              <button class="wg-send-btn" onclick="sendWritingMsg()">↑<span class="wg-btn-label">Send</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== WRITING RESULT ===== -->
+      <div class="page" id="page-writing-result">
+        <div class="congrats-screen" style="position:relative;">
+          <button class="congrats-next-btn" onclick="navTo('games')">Next</button>
+          <span class="congrats-mascot">🤖</span>
+          <h3>Congrats</h3>
+          <p id="writing-result-text">Your written statement is 70% accurate</p>
+          <button class="btn-primary"
+            style="max-width:260px; margin:0 auto; background:rgba(255,255,255,0.2); border:2px solid white; margin-top:8px;"
+            onclick="navTo('games')">View Results</button>
+        </div>
+      </div>
+
+      <!-- ===== SENTENCE FORMING GAME ===== -->
+      <div class="page" id="page-game-sentence">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;">
+          <button class="detail-back-btn" onclick="navTo('games')">←</button>
+          <button class="streak-badge"><span class="streak-fire">🔥</span><span
+              class="streak-label">Streak</span></button>
+        </div>
+        <div class="sf-game-area">
+          <div style="text-align:center; font-weight:800; font-size:1rem; color:var(--text-dark); margin-bottom:8px;">
+            Lets play the game</div>
+          <div class="sf-mascot-row">
+            <div class="speeko-mascot">🤖</div>
+            <div class="sf-sentence" id="sf-sentence-display"></div>
+          </div>
+          <div class="sf-options-box" id="sf-options"></div>
+          <button class="sf-submit" onclick="submitSentence()">Submit</button>
+        </div>
+      </div>
+
+      <!-- ===== SENTENCE CONGRATS ===== -->
+      <div class="page" id="page-sentence-congrats">
+        <div class="congrats-screen" style="position:relative;">
+          <button class="congrats-next-btn" onclick="nextSentenceGame()">Next</button>
+          <span class="congrats-mascot">🤖</span>
+          <h3 id="sf-congrats-title">Congrats</h3>
+          <p id="sf-congrats-msg">Well its correct!</p>
+        </div>
+      </div>
+
+      <!-- ===== COMMUNITY PAGE ===== -->
+      <div class="page" id="page-community">
+        <div class="page-header">
+          <div class="page-greeting">
+            <div class="greeting-label">Connect &amp;</div>
+            <div class="greeting-name">Community</div>
+          </div>
+        </div>
+        <div class="community-locked" id="community-locked">
+          <div class="community-lock-icon">🔒</div>
+          <h3>Join the Community</h3>
+          <p>Connect with mentors and fellow learners. Get access to exclusive content and discussions.</p>
+          <button class="btn-primary" style="max-width:260px; margin:0 auto;" onclick="joinCommunity()">Join for
+            ₹250/month</button>
+        </div>
+        <div class="community-joined" id="community-joined">
+          <div class="community-header">
+            <h2>👥 Speak easy Community</h2>
+            <p>Connect, share, and learn together</p>
+          </div>
+          <div class="community-posts" id="community-posts"></div>
+        </div>
+      </div>
+
+      <!-- ===== PROFILE PAGE ===== -->
+      <div class="page" id="page-profile">
+        <div class="profile-page">
+          <div class="profile-header-bar">
+            <h3>My Profile</h3>
+            <button class="settings-btn" onclick="showToast('⚙️ Settings opened')"><span
+                class="s-icon">⚙️</span><span>Settings</span></button>
+          </div>
+          <div class="profile-info">
+            <div class="profile-avatar-lg" id="profile-avatar-lg">M</div>
+            <div class="profile-name-lg" id="profile-name-lg">Mithun</div>
+            <div class="profile-email-lg" id="profile-email-lg">user@example.com</div>
+            <button class="edit-profile-btn" onclick="openEditProfile()">Edit profile</button>
+          </div>
+          <div class="profile-menu">
+            <button class="profile-menu-item" onclick="showToast('📚 Your courses will appear here')">
+              <span class="pmi-icon">📚</span> Courses <span class="pmi-chevron">›</span>
+            </button>
+            <button class="profile-menu-item" onclick="showToast('📊 Dashboard coming soon')">
+              <span class="pmi-icon">📊</span> Dashboard <span class="pmi-chevron">›</span>
+            </button>
+            <button class="profile-menu-item" onclick="showToast('🌐 Language settings')">
+              <span class="pmi-icon">🌐</span> Language <span class="pmi-chevron">›</span>
+            </button>
+            <button class="profile-menu-item" onclick="showToast('📍 Location settings')">
+              <span class="pmi-icon">📍</span> Location <span class="pmi-chevron">›</span>
+            </button>
+            <button class="profile-menu-item" onclick="showToast('🔒 Data privacy policy')">
+              <span class="pmi-icon">🔒</span> Data privacy <span class="pmi-chevron">›</span>
+            </button>
+            <button class="profile-menu-item pmi-logout" onclick="logout()">
+              <span class="pmi-icon">🚪</span> Log out <span class="pmi-chevron">›</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== MENTOR HOME ===== -->
+      <div class="page" id="page-mentor-home">
+        <div class="page-header">
+          <div class="page-greeting">
+            <div class="greeting-label">Welcome</div>
+            <div class="greeting-name" id="mentor-home-name">Ramya Krishnan</div>
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:4px; cursor:pointer;">
+            <div
+              style="width:48px; height:48px; border-radius:50%; background:linear-gradient(135deg,var(--primary),#8B6FFF); display:flex; align-items:center; justify-content:center; color:white; font-size:1.3rem;">
+              👩‍🏫</div>
+            <span id="mentor-home-sub" style="font-size:0.75rem; font-weight:700;">Mentor</span>
+          </div>
+        </div>
+        <div class="search-row">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" placeholder="Dial number">
+          </div>
+          <button class="filter-btn" onclick="showToast('Feature options')"><span
+              style="font-size:1.2rem;">⋮</span><span>Feature</span></button>
+        </div>
+        <div class="create-class-area">
+          <h3>Create a class for your purpose</h3>
+          <button class="create-class-btn" onclick="showClassOptions()">🎬 Create class</button>
+        </div>
+      </div>
+
+      <!-- ===== MENTOR DASHBOARD ===== -->
+      <div class="page" id="page-mentor-dash">
+        <div class="page-header">
+          <div class="page-greeting">
+            <div class="greeting-label">Your</div>
+            <div class="greeting-name">Dashboard</div>
+          </div>
+        </div>
+        <div class="mentor-dash-card">
+          <h4 style="font-weight:800; margin-bottom:16px;">📊 Your Stats</h4>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;" id="mentor-stats"></div>
+        </div>
+        <div class="mentor-dash-card">
+          <h4 style="font-weight:800; margin-bottom:14px;">📅 Upcoming Classes</h4>
+          <div id="mentor-upcoming"></div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Bottom nav (mobile) -->
+    <nav class="bottom-nav" id="bottom-nav-student">
+      <button class="bnav-item active" onclick="navTo('home')" data-bnav="home"><span
+          class="bnav-icon">🏠</span>Home</button>
+      <button class="bnav-item" onclick="navTo('games')" data-bnav="games"><span
+          class="bnav-icon">🎮</span>Games</button>
+      <button class="bnav-item" onclick="navTo('community')" data-bnav="community"><span
+          class="bnav-icon">👥</span>Community</button>
+      <button class="bnav-item" onclick="navTo('profile')" data-bnav="profile"><span
+          class="bnav-icon">👤</span>Profile</button>
+    </nav>
+    <nav class="bottom-nav" id="bottom-nav-mentor" style="display:none;">
+      <button class="bnav-item active" onclick="navTo('mentor-home')" data-bnav="mentor-home"><span
+          class="bnav-icon">🏠</span>Home</button>
+      <button class="bnav-item" onclick="navTo('mentor-dash')" data-bnav="mentor-dash"><span
+          class="bnav-icon">📊</span>Dashboard</button>
+      <button class="bnav-item" onclick="navTo('community')" data-bnav="community"><span
+          class="bnav-icon">👥</span>Community</button>
+      <button class="bnav-item" onclick="navTo('profile')" data-bnav="profile"><span
+          class="bnav-icon">👤</span>Profile</button>
+    </nav>
+  </div>
+
+  <!-- ============================================================
+     MODALS
+     ============================================================ -->
+
+  <!-- Filter Modal -->
+  <div class="modal-overlay" id="filter-modal-overlay" onclick="closeFilterIfOutside(event)">
+    <div class="filter-modal">
+      <div class="filter-header">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <button style="background:none;border:none;cursor:pointer;font-size:1.1rem;"
+            onclick="closeFilterModal()">←</button>
+          <h3>Filter</h3>
+        </div>
+        <button class="filter-close" onclick="closeFilterModal()">✕</button>
+      </div>
+      <div class="filter-section">
+        <h4>Level</h4>
+        <div class="level-grid">
+          <div class="level-col">
+            <div class="level-col-title">Beginner</div>
+            <div class="level-cb-row"><input type="checkbox" id="f-a1" value="A1"><label for="f-a1">A1</label></div>
+            <div class="level-cb-row"><input type="checkbox" id="f-a2" value="A2"><label for="f-a2">A2</label></div>
+            <div class="level-cb-row"><input type="checkbox" id="f-a3" value="A3"><label for="f-a3">A3</label></div>
+          </div>
+          <div class="level-col">
+            <div class="level-col-title">Intermediate</div>
+            <div class="level-cb-row"><input type="checkbox" id="f-b1" value="B1"><label for="f-b1">B1</label></div>
+            <div class="level-cb-row"><input type="checkbox" id="f-b2" value="B2"><label for="f-b2">B2</label></div>
+            <div class="level-cb-row"><input type="checkbox" id="f-b3" value="B3"><label for="f-b3">B3</label></div>
+          </div>
+          <div class="level-col">
+            <div class="level-col-title">Advance</div>
+            <div class="level-cb-row"><input type="checkbox" id="f-c1" value="C1"><label for="f-c1">C1</label></div>
+            <div class="level-cb-row"><input type="checkbox" id="f-c2" value="C2"><label for="f-c2">C2</label></div>
+            <div class="level-cb-row"><input type="checkbox" id="f-c3" value="C3"><label for="f-c3">C3</label></div>
+          </div>
+        </div>
+      </div>
+      <div class="filter-section">
+        <h4>Price Range <span id="price-range-label" style="color:var(--primary); font-weight:700;"></span></h4>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <input type="range" id="price-min" min="0" max="2000" value="200" oninput="updatePriceLabel()">
+          <input type="range" id="price-max" min="0" max="2000" value="500" oninput="updatePriceLabel()">
+        </div>
+      </div>
+      <div class="filter-section">
+        <h4>Discount <span id="discount-label" style="color:var(--primary); font-weight:700;"></span></h4>
+        <input type="range" id="discount-range" min="0" max="100" value="70" oninput="updateDiscountLabel()">
+      </div>
+      <div class="filter-actions">
+        <button class="btn-reset" onclick="resetFilters()">Reset All</button>
+        <button class="btn-apply" onclick="applyFilters()">Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div class="modal-overlay" id="edit-profile-overlay" onclick="closeEditIfOutside(event)">
+    <div class="edit-profile-modal">
+      <div class="modal-title-row">
+        <h3>Edit Profile</h3>
+        <button class="filter-close" onclick="closeEditProfile()">✕</button>
+      </div>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="edit-name" class="form-input" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="edit-email" class="form-input" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>Bio</label>
+        <textarea id="edit-bio" class="form-input" style="min-height:80px; padding:12px; resize:vertical;"
+          placeholder="Tell us about yourself..."></textarea>
+      </div>
+      <button class="btn-primary" onclick="saveProfile()">Save Changes</button>
+    </div>
+  </div>
+
+  <!-- Class Options Modal -->
+  <div class="modal-overlay" id="class-options-overlay" onclick="closeClassIfOutside(event)">
+    <div class="filter-modal">
+      <div class="filter-header">
+        <h3>Create Class</h3>
+        <button class="filter-close" onclick="closeClassOptions()">✕</button>
+      </div>
+      <div class="class-option-list">
+        <div class="class-option-item" onclick="showToast('🔗 Class link created! Share: speakeasy.live/class/abc123')">
+          <div class="co-icon">🔗</div>
+          <div class="co-text">Create Link and join the class</div>
+        </div>
+        <div class="class-option-item" onclick="showToast('⚡ Quick join link generated!')">
+          <div class="co-icon">🔗</div>
+          <div class="co-text">Join quickly by creating your class</div>
+        </div>
+        <div class="class-option-item" onclick="showToast('📅 Schedule created!')">
+          <div class="co-icon">🔗</div>
+          <div class="co-text">Schedule your class by creating links</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+  <script>
+
+    // ============================================================
+    // API LAYER — all real backend calls go through here
+    // ============================================================
+    const API = 'http://localhost:4000';
+
+    function getToken() { return localStorage.getItem('speakeasy_token'); }
+    function setToken(token) { localStorage.setItem('speakeasy_token', token); }
+    function clearToken() {
+      localStorage.removeItem('speakeasy_token');
+      localStorage.removeItem('speakeasy_user');
+    }
+
+    async function apiFetch(path, options = {}) {
+      const token = getToken();
+      const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
+      if (token) headers['Authorization'] = `Bearer ${token}`;
+      const res = await fetch(API + path, { ...options, headers });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Request failed');
+      return data;
+    }
+
+    // ============================================================
+    // APP STATE & LOCAL DATA
+    // ============================================================
+    const App = {
+      currentUser: null,
+      currentMentorId: null,
+      currentPage: 'home',
+      bookingData: { mentorId: null, slotId: null, slot: null, day: 'today' },
+      currentSlots: {},
+      filters: { levels: [], priceMin: 0, priceMax: 2000, discount: 0 },
+      streak: 0,
+      gameState: { sfIndex: 0, sfAnswers: [] },
+      readingState: { bookId: null, page: 0, playing: false },
+      communityGoal: null
+    };
+
+    // Writing prompts (local — games stay local as no game backend is needed for UI)
+    const WRITING_PROMPTS = [
+      "Write a story about your school life?",
+      "Describe your favorite hobby and why you enjoy it.",
+      "What would you do if you won a million dollars?",
+      "Describe a memorable trip you took recently."
+    ];
+
+    // Sentence forming questions (local)
+    const SF_QUESTIONS = [
+      { sentence: ["Hi ,", "How", "___", "Are you"], blank: 2, answer: "Old", options: ["Now", "Old", "When"] },
+      { sentence: ["She", "goes", "to", "school", "___"], blank: 4, answer: "daily", options: ["daily", "never", "sometimes"] },
+      { sentence: ["I", "___", "very", "happy", "today"], blank: 1, answer: "am", options: ["is", "am", "are"] }
+    ];
+
+    // Books data (local — reading content stays local)
+    const BOOKS = {
+      fiction: [
+        { id: 'b1', title: "Fortress Blood", emoji: "🏰", color: "#1a1a2e", time: "10 mins", pages: ["Chapter 1\n\nThe dark fortress loomed against the crimson sky. Sarah clutched her sword, her heart pounding. After three years of searching, she had finally found the Blood Tower.\n\n'No one who enters returns,' warned the old man who had guided her to its gates. 'The fortress feeds on those who seek its secrets.'\n\nSarah steeled herself. Her sister was in there. Nothing would stop her now.", "Chapter 2\n\nThe iron gates creaked open as if expecting her. The courtyard was empty, save for a fountain of dark liquid that pulsed like a living heart.\n\n'Who dares enter Fortress Blood?' a voice echoed from everywhere and nowhere.\n\nSarah raised her sword. 'My name is Sarah Chen, and I've come for my sister.'"] },
+        { id: 'b2', title: "The Calculating Stars", emoji: "⭐", color: "#0d1b4b", time: "10 mins", pages: ["Chapter 1\n\nThe meteorite hit on a clear Tuesday morning in March 1952. Elma York had been calculating trajectories at the National Advisory Committee for Aeronautics when the sky turned white.\n\n'Nathaniel!' she called to her husband, the rocket engineer. The shockwave shattered the windows a moment later.\n\nThis was the day that changed everything — the day humanity realized it needed to leave Earth.", "Chapter 2\n\nThree months after the Meteor, the President announced Project Icarus. Humanity would colonize the Moon, then Mars.\n\nElma knew she was a better pilot than most of the men being considered for the program. She had the math to prove it. What she lacked was the permission to try."] }
+      ],
+      nonfiction: [
+        { id: 'b3', title: "Do Epic Shit", emoji: "💪", color: "#f9c74f", time: "10 mins", pages: ["On Doing:\n\nMost people wait. They wait for the right time, the right moment, the right circumstances. Here's the truth: the circumstances are never perfect.\n\nThe people who do epic shit are not necessarily more talented. They are just unwilling to wait. They start messy, they fail publicly, they learn fast.\n\nStart now. Start ugly. Just start.", "On Success:\n\nSuccess is not a destination. It is a practice.\n\nEvery day you choose — will you move toward your goals or away from them? Success is just the accumulation of small daily choices made consistently over time.\n\nYou don't rise to the occasion. You fall to the level of your systems. Build better systems."] },
+        { id: 'b4', title: "48 Laws of Power", emoji: "👑", color: "#c41e3a", time: "10 mins", pages: ["Law 1: Never Outshine the Master\n\nAlways make those above you feel comfortably superior. In your desire to please and impress them, do not go too far in displaying your talents or you might accomplish the opposite — inspire fear and insecurity.\n\nMake your masters appear more brilliant than they are and you will attain the heights of power.", "Law 3: Conceal Your Intentions\n\nKeep people off-balance and in the dark by never revealing the purpose behind your actions. If they have no clue what you are up to, they cannot prepare a defense.\n\nGuide them far enough down the wrong path, envelop them in enough smoke, and by the time they realize your intentions, it will be too late."] }
+      ]
+    };
+
+    // Community posts (local)
+    const COMMUNITY_POSTS = [
+      { author: "Priya R", initial: "P", time: "2 hours ago", content: "Just completed my first speaking session with my mentor Ramya! My confidence is already improving. Highly recommend her A1 course for anyone starting out! 🎉" },
+      { author: "Arjun M", initial: "A", time: "5 hours ago", content: "Quick tip for IELTS preparation: Practice speaking about random topics for 2 minutes every day. It significantly improves your fluency and idea generation speed. Good luck everyone! 💪" },
+      { author: "Sneha K", initial: "S", time: "1 day ago", content: "The sentence forming game is so addictive! I've been playing it every day for a week and I can already see improvement in my grammar. Streak at 7 days now! 🔥" },
+      { author: "Rahul T", initial: "R", time: "2 days ago", content: "Looking for a study partner for B2 level practice. DM me if you're around the same level and want to practice conversations! 😊" }
+    ];
+
+    // ============================================================
+    // INITIALIZATION
+    // ============================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      updatePriceLabel();
+      updateDiscountLabel();
+      renderBooks();
+      renderCommunityPosts();
+      initSFGame();
+      initWritingGame();
+      initMentorDash();
+
+      // After splash — try to restore session from JWT
+      setTimeout(async () => {
+        const token = getToken();
+        if (token) {
+          try {
+            const data = await apiFetch('/api/auth/me');
+            App.currentUser = data.user;
+            App.streak = data.user.streak || 0;
+            initApp();
+          } catch {
+            // Token expired or invalid — clear and show signup
+            clearToken();
+            showView('view-signup');
+          }
+        } else {
+          showView('view-signup');
+        }
+      }, 2000);
+    });
+
+    // ============================================================
+    // VIEW MANAGEMENT
+    // ============================================================
+    function showView(viewId) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const v = document.getElementById(viewId);
+      if (v) v.classList.add('active');
+    }
+
+    // ============================================================
+    // AUTH — SIGNUP (connected to POST /api/auth/signup)
+    // ============================================================
+    document.getElementById('signup-btn').addEventListener('click', async () => {
+      const name = document.getElementById('signup-name').value.trim();
+      const email = document.getElementById('signup-email').value.trim();
+      const pass = document.getElementById('signup-password').value;
+      let valid = true;
+
+      // Clear previous errors
+      ['signup-name-err', 'signup-email-err', 'signup-pass-err'].forEach(id => {
+        document.getElementById(id).classList.remove('visible');
+        document.getElementById(id).textContent = document.getElementById(id).dataset.default || document.getElementById(id).textContent;
+      });
+      ['signup-name', 'signup-email', 'signup-password'].forEach(id => document.getElementById(id).classList.remove('error'));
+
+      // Client-side validation
+      if (!name) { document.getElementById('signup-name-err').classList.add('visible'); document.getElementById('signup-name').classList.add('error'); valid = false; }
+      if (!email || !email.includes('@')) { document.getElementById('signup-email-err').classList.add('visible'); document.getElementById('signup-email').classList.add('error'); valid = false; }
+      if (pass.length < 6) { document.getElementById('signup-pass-err').classList.add('visible'); document.getElementById('signup-password').classList.add('error'); valid = false; }
+      if (!valid) return;
+
+      const btn = document.getElementById('signup-btn');
+      btn.innerHTML = '<span class="spinner"></span>';
+      btn.disabled = true;
+
+      try {
+        const data = await apiFetch('/api/auth/signup', {
+          method: 'POST',
+          body: JSON.stringify({ name, email, password: pass })
+        });
+        setToken(data.token);
+        App.currentUser = data.user;
+        btn.textContent = 'Submit';
+        btn.disabled = false;
+        showView('view-role');
+      } catch (err) {
+        btn.textContent = 'Submit';
+        btn.disabled = false;
+        document.getElementById('signup-email-err').textContent = err.message;
+        document.getElementById('signup-email-err').classList.add('visible');
+        document.getElementById('signup-email').classList.add('error');
+      }
+    });
+
+    // ============================================================
+    // AUTH — LOGIN (connected to POST /api/auth/login)
+    // ============================================================
+    document.getElementById('login-btn').addEventListener('click', async () => {
+      const email = document.getElementById('login-email').value.trim();
+      const pass = document.getElementById('login-password').value;
+      let valid = true;
+
+      ['login-email-err', 'login-pass-err'].forEach(id => document.getElementById(id).classList.remove('visible'));
+
+      if (!email) { document.getElementById('login-email-err').classList.add('visible'); valid = false; }
+      if (!pass) { document.getElementById('login-pass-err').classList.add('visible'); valid = false; }
+      if (!valid) return;
+
+      const btn = document.getElementById('login-btn');
+      btn.innerHTML = '<span class="spinner"></span>';
+      btn.disabled = true;
+
+      try {
+        const data = await apiFetch('/api/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({ email, password: pass })
+        });
+        setToken(data.token);
+        App.currentUser = data.user;
+        btn.textContent = 'Log in';
+        btn.disabled = false;
+
+        if (!App.currentUser.role) { showView('view-role'); return; }
+        if (!App.currentUser.level && App.currentUser.role === 'student') { showView('view-level'); return; }
+        initApp();
+      } catch (err) {
+        btn.textContent = 'Log in';
+        btn.disabled = false;
+        document.getElementById('login-pass-err').textContent = err.message;
+        document.getElementById('login-pass-err').classList.add('visible');
+      }
+    });
+
+    // Social login stays as mock (no social OAuth in backend)
+    function socialLogin(provider) {
+      const btn = document.querySelector(`button[onclick="socialLogin('${provider}')"]`);
+      if (btn) { btn.textContent = '⌛'; }
+      const mockNames = { Facebook: 'Alex Johnson', Google: 'Sam Kumar', Instagram: 'Riley Chen' };
+      const mockEmails = { Facebook: 'alex@gmail.com', Google: 'sam@gmail.com', Instagram: 'riley@gmail.com' };
+      setTimeout(() => {
+        App.currentUser = { name: mockNames[provider], email: mockEmails[provider] };
+        showView('view-role');
+        if (btn) { btn.innerHTML = `<span class="s-icon">✓</span>`; }
+      }, 1000);
+    }
+
+    // ============================================================
+    // ROLE + LEVEL SELECTION
+    // ============================================================
+    let _selectedRole = null;
+    let _selectedLevel = null;
+
+    function selectRole(role) {
+      _selectedRole = role;
+      document.querySelectorAll('[id^="role-"]').forEach(el => {
+        if (el.classList.contains('option-card')) el.classList.remove('selected');
+      });
+      document.getElementById('role-' + role).classList.add('selected');
+    }
+
+    function submitRole() {
+      if (!_selectedRole) { showToast('Please select a role'); return; }
+      if (!App.currentUser) App.currentUser = {};
+      App.currentUser.role = _selectedRole;
+      if (_selectedRole === 'mentor') {
+        saveUserAndInit();
+      } else {
+        showView('view-level');
+      }
+    }
+
+    function selectLevel(level) {
+      _selectedLevel = level;
+      ['beginner', 'intermediate', 'advance'].forEach(l => {
+        const card = document.getElementById('level-' + l);
+        if (card) card.classList.remove('selected');
+      });
+      const card = document.getElementById('level-' + level);
+      if (card) card.classList.add('selected');
+    }
+
+    function submitLevel() {
+      if (!_selectedLevel) { showToast('Please select your English level'); return; }
+      App.currentUser.level = _selectedLevel;
+      saveUserAndInit();
+    }
+
+    // Connected to PATCH /api/auth/profile
+    async function saveUserAndInit() {
+      try {
+        const data = await apiFetch('/api/auth/profile', {
+          method: 'PATCH',
+          body: JSON.stringify({
+            role: App.currentUser.role,
+            level: App.currentUser.level || undefined
+          })
+        });
+        App.currentUser = { ...App.currentUser, ...data.user };
+        initApp();
+      } catch (err) {
+        showToast('Could not save profile: ' + err.message);
+      }
+    }
+
+    // ============================================================
+    // APP INIT
+    // ============================================================
+    function initApp() {
+      // Persist user for quick UI restore (non-sensitive)
+      localStorage.setItem('speakeasy_user', JSON.stringify(App.currentUser));
+
+      const isMentor = App.currentUser.role === 'mentor';
+      const name = App.currentUser.name || 'User';
+      const initials = name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+
+      document.getElementById('home-user-name').textContent = name;
+      document.getElementById('sidebar-name').textContent = name;
+      document.getElementById('sidebar-avatar').textContent = initials;
+      document.getElementById('sidebar-role').textContent = isMentor ? 'Mentor' : `Student · ${App.currentUser.level || 'Beginner'}`;
+      document.getElementById('profile-name-lg').textContent = name;
+      document.getElementById('profile-email-lg').textContent = App.currentUser.email || 'user@example.com';
+      document.getElementById('profile-avatar-lg').textContent = initials;
+      document.getElementById('streak-count').textContent = App.streak + ' streak';
+
+      if (isMentor) {
+        document.getElementById('mentor-home-name').textContent = name;
+        document.getElementById('mentor-home-sub').textContent = 'Mentor';
+        document.getElementById('sidebar-nav-student').style.display = 'none';
+        document.getElementById('sidebar-nav-mentor').style.display = 'block';
+        document.getElementById('bottom-nav-student').style.display = 'none';
+        document.getElementById('bottom-nav-mentor').style.display = 'flex';
+        document.getElementById('speeko-hi').textContent = 'Hi ' + name;
+      } else {
+        document.getElementById('speeko-hi').textContent = 'Hi ' + name;
+        // Load mentors from API for students
+        renderMentors();
+      }
+
+      showView('view-app');
+      navTo(isMentor ? 'mentor-home' : 'home');
+
+      // Update daily streak
+      updateStreak();
+    }
+
+    // ============================================================
+    // STREAK — connected to POST /api/users/streak
+    // ============================================================
+    async function updateStreak() {
+      try {
+        const data = await apiFetch('/api/users/streak', { method: 'POST' });
+        App.streak = data.streak;
+        document.getElementById('streak-count').textContent = App.streak + ' streak';
+      } catch { /* streak update is non-critical */ }
+    }
+
+    // ============================================================
+    // NAVIGATION
+    // ============================================================
+    function navTo(page) {
+      App.currentPage = page;
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      const pg = document.getElementById('page-' + page);
+      if (pg) pg.classList.add('active');
+
+      document.querySelectorAll('.nav-item, .bnav-item').forEach(item => {
+        item.classList.remove('active');
+        if (item.dataset.page === page || item.dataset.bnav === page) item.classList.add('active');
+      });
+
+      window.scrollTo(0, 0);
+      closeSidebar();
+    }
+
+    function openSidebar() {
+      document.getElementById('sidebar').classList.add('open');
+      document.getElementById('sidebar-overlay').classList.add('open');
+    }
+    function closeSidebar() {
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('sidebar-overlay').classList.remove('open');
+    }
+
+    // ============================================================
+    // MENTOR RENDERING — connected to GET /api/mentors
+    // ============================================================
+    async function renderMentors(params = {}) {
+      const container = document.getElementById('mentor-list');
+      const noResults = document.getElementById('no-results');
+      if (!container) return;
+
+      // Show loading state
+      container.innerHTML = '<div style="text-align:center; padding:40px; color:var(--text-light);"><span class="spinner" style="border-top-color:var(--primary); border-color:var(--border);"></span></div>';
+
+      const qs = new URLSearchParams();
+      if (params.search) qs.set('search', params.search);
+      if (params.level) qs.set('level', params.level);
+      if (params.price_min) qs.set('price_min', params.price_min);
+      if (params.price_max) qs.set('price_max', params.price_max);
+
+      try {
+        const data = await apiFetch('/api/mentors' + (qs.toString() ? '?' + qs : ''));
+        const list = data.mentors || [];
+
+        if (list.length === 0) {
+          container.innerHTML = '';
+          if (noResults) noResults.classList.add('visible');
+          return;
+        }
+        if (noResults) noResults.classList.remove('visible');
+
+        container.innerHTML = list.map(m => `
+          <div class="mentor-card" onclick="openMentorDetail('${m.id}')">
+            <div class="mentor-avatar" style="background:${m.color || 'var(--primary-light)'}; font-size:2rem;">${m.emoji || '👤'}</div>
+            <div class="mentor-info">
+              <div class="mentor-title">${m.name}</div>
+              <div class="mentor-sub">${m.role}</div>
+              <div class="mentor-meta">
+                <span class="meta-item"><span class="meta-icon">👥</span> ${m.students || 0} Students</span>
+                <span class="meta-item"><span class="meta-icon">🕐</span> ${m.duration || ''}</span>
+              </div>
+            </div>
+            <button class="book-btn" onclick="event.stopPropagation(); openMentorDetail('${m.id}')">Book Class</button>
+          </div>
+        `).join('');
+      } catch (err) {
+        container.innerHTML = '<div style="text-align:center; padding:40px; color:var(--text-light);">Could not load mentors. Is the server running?</div>';
+      }
+    }
+
+    // Search input handler
+    function filterMentors() {
+      const q = document.getElementById('mentor-search').value.trim();
+      renderMentors(q ? { search: q } : {});
+    }
+
+    // ============================================================
+    // MENTOR DETAIL — connected to GET /api/mentors/:id
+    // ============================================================
+    async function openMentorDetail(id) {
+      try {
+        const data = await apiFetch(`/api/mentors/${id}`);
+        const m = data.mentor;
+        App.currentMentorId = id;
+
+        document.getElementById('detail-hero').textContent = m.emoji || '👤';
+        document.getElementById('detail-hero').style.background = `linear-gradient(135deg, ${m.color || 'var(--primary-light)'}, #C5D0FF)`;
+        document.getElementById('detail-title').textContent = m.name;
+        document.getElementById('detail-sub').textContent = m.role;
+        document.getElementById('detail-rating').textContent = `${m.rating || 0}/5`;
+        document.getElementById('detail-about-short').textContent = m.about || '';
+        document.getElementById('detail-about-full').textContent = m.about || '';
+        document.getElementById('read-more-btn').textContent = 'Read more';
+        document.getElementById('detail-about-full').style.display = 'none';
+
+        const avatarsDiv = document.getElementById('detail-avatars');
+        const names = m.student_names || [];
+        avatarsDiv.innerHTML = names.slice(0, 4).map(n => `<div class="student-avatar">${n[0]}</div>`).join('');
+        document.getElementById('detail-count').textContent = `${m.students || 0}+`;
+
+        navTo('mentor-detail');
+      } catch (err) {
+        showToast('Could not load mentor: ' + err.message);
+      }
+    }
+
+    let readMoreOpen = false;
+    function toggleReadMore() {
+      readMoreOpen = !readMoreOpen;
+      document.getElementById('detail-about-full').style.display = readMoreOpen ? 'block' : 'none';
+      document.getElementById('read-more-btn').textContent = readMoreOpen ? 'Read less' : 'Read more';
+    }
+
+    function navToMentorDetail() {
+      if (App.currentMentorId) openMentorDetail(App.currentMentorId);
+      else navTo('home');
+    }
+
+    // ============================================================
+    // BOOKING — connected to GET /api/mentors/:id and GET /api/mentors/:id/slots
+    // ============================================================
+    async function goToBooking() {
+      try {
+        // Load mentor info
+        const mData = await apiFetch(`/api/mentors/${App.currentMentorId}`);
+        const m = mData.mentor;
+
+        document.getElementById('booking-hero').textContent = m.emoji || '👤';
+        document.getElementById('booking-hero').style.background = `linear-gradient(135deg, ${m.color || 'var(--primary-light)'}, #C5D0FF)`;
+        document.getElementById('booking-mentor-name').textContent = m.name;
+        document.getElementById('booking-price').textContent = m.price || 0;
+        document.getElementById('payment-total').textContent = m.price || 0;
+
+        if (App.currentUser) {
+          document.getElementById('booking-email').value = App.currentUser.email || '';
+        }
+
+        App.bookingData = { mentorId: App.currentMentorId, slotId: null, slot: null, day: 'today' };
+
+        // Load slots from API
+        const slotsData = await apiFetch(`/api/mentors/${App.currentMentorId}/slots`);
+        App.currentSlots = slotsData.slots || { today: [], tomorrow: [], day3: [] };
+        renderSlots('today');
+        navTo('booking');
+      } catch (err) {
+        showToast('Could not load booking: ' + err.message);
+      }
+    }
+
+    function renderSlots(day) {
+      const slots = App.currentSlots[day] || [];
+      const container = document.getElementById('slots-grid');
+      if (!container) return;
+
+      if (slots.length === 0) {
+        container.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-light); padding:20px;">No slots available for this day</div>';
+        return;
+      }
+
+      container.innerHTML = slots.map(slot => {
+        const isBooked = slot.booked;
+        const isSelected = App.bookingData.slotId === slot.id;
+        const cls = isBooked ? 'slot-btn' : isSelected ? 'slot-btn available selected' : 'slot-btn available';
+        const handler = isBooked ? '' : `onclick="selectSlot('${slot.id}', '${slot.time}', '${day}')"`;
+        return `<button class="${cls}" ${handler}>${slot.time}</button>`;
+      }).join('');
+    }
+
+    function selectSlot(slotId, time, day) {
+      App.bookingData.slotId = slotId;
+      App.bookingData.slot = time;
+      App.bookingData.day = day;
+      const displayMap = { today: 'Today', tomorrow: 'Tomorrow', day3: 'Sat, Apr 26' };
+      document.getElementById('selected-slot-display').innerHTML = `<span>✅</span> <span>${displayMap[day] || day}, at ${time}</span>`;
+      renderSlots(day);
+    }
+
+    function selectDay(btn, day) {
+      document.querySelectorAll('.day-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      App.bookingData.day = day;
+      App.bookingData.slotId = null;
+      App.bookingData.slot = null;
+      document.getElementById('selected-slot-display').innerHTML = `<span>✅</span> <span>No slot selected</span>`;
+      renderSlots(day);
+    }
+
+    // ============================================================
+    // PAYMENT — booking confirmed via POST /api/mentors/:id/book
+    // ============================================================
+    let selectedPaymentMethod = null;
+
+    function selectPayment(method) {
+      selectedPaymentMethod = method;
+      document.querySelectorAll('.payment-method-item').forEach(el => el.classList.remove('selected'));
+      document.getElementById('pm-' + method).classList.add('selected');
+      document.getElementById('card-form').style.display = method === 'card' ? 'block' : 'none';
+    }
+
+    function formatCard(input) {
+      let v = input.value.replace(/\D/g, '').substring(0, 16);
+      v = v.replace(/(.{4})/g, '$1 ').trim();
+      input.value = v;
+      const parts = v.replace(/\s/g, '');
+      const display = parts.padEnd(16, '*').replace(/(.{4})/g, '$1 ').trim();
+      document.getElementById('card-display-number').textContent = display;
+    }
+
+    function formatExpiry(input) {
+      let v = input.value.replace(/\D/g, '');
+      if (v.length >= 2) v = v.slice(0, 2) + '/' + v.slice(2, 4);
+      input.value = v;
+    }
+
+    function goToPayment() {
+      if (!App.bookingData.slotId) { showToast('Please select a time slot'); return; }
+      const email = document.getElementById('booking-email').value;
+      if (!email || !email.includes('@')) { showToast('Please enter a valid email'); return; }
+      navTo('payment');
+    }
+
+    async function processPay() {
+      if (!selectedPaymentMethod) { showToast('Please select a payment method'); return; }
+      if (selectedPaymentMethod === 'card') {
+        const num = document.getElementById('card-number').value.replace(/\s/g, '');
+        const exp = document.getElementById('card-expiry').value;
+        const cvc = document.getElementById('card-cvc').value;
+        if (num.length < 16) { showToast('Enter valid card number'); return; }
+        if (!exp.includes('/')) { showToast('Enter valid expiry date'); return; }
+        if (cvc.length < 3) { showToast('Enter valid CVC'); return; }
+      }
+
+      const btn = document.querySelector('#page-payment .btn-primary');
+      const orig = btn.textContent;
+      btn.innerHTML = '<span class="spinner"></span> Processing...';
+      btn.disabled = true;
+
+      try {
+        // Book the slot via API (only if this is a real mentor booking, not community payment)
+        if (App.bookingData.slotId && App.bookingData.mentorId) {
+          await apiFetch(`/api/mentors/${App.bookingData.mentorId}/book`, {
+            method: 'POST',
+            body: JSON.stringify({ slot_id: App.bookingData.slotId })
+          });
+        }
+
+        btn.textContent = orig;
+        btn.disabled = false;
+
+        // Update streak
+        await updateStreak();
+
+        navTo('payment-success');
+      } catch (err) {
+        btn.textContent = orig;
+        btn.disabled = false;
+        showToast(err.message);
+      }
+    }
+
+    // ============================================================
+    // PROFILE SAVE — connected to PATCH /api/users/profile
+    // ============================================================
+    function openEditProfile() {
+      document.getElementById('edit-name').value = App.currentUser?.name || '';
+      document.getElementById('edit-email').value = App.currentUser?.email || '';
+      document.getElementById('edit-profile-overlay').classList.add('open');
+    }
+
+    function closeEditProfile() {
+      document.getElementById('edit-profile-overlay').classList.remove('open');
+    }
+
+    function closeEditIfOutside(e) {
+      if (e.target.id === 'edit-profile-overlay') closeEditProfile();
+    }
+
+    async function saveProfile() {
+      const name = document.getElementById('edit-name').value.trim();
+      const email = document.getElementById('edit-email').value.trim();
+      if (!name) { showToast('Please enter your name'); return; }
+      if (!email || !email.includes('@')) { showToast('Please enter a valid email'); return; }
+
+      try {
+        const data = await apiFetch('/api/users/profile', {
+          method: 'PATCH',
+          body: JSON.stringify({ name, email })
+        });
+        App.currentUser = { ...App.currentUser, ...data.user };
+        localStorage.setItem('speakeasy_user', JSON.stringify(App.currentUser));
+
+        const initials = name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+        document.getElementById('profile-name-lg').textContent = name;
+        document.getElementById('profile-email-lg').textContent = email;
+        document.getElementById('profile-avatar-lg').textContent = initials;
+        document.getElementById('sidebar-name').textContent = name;
+        document.getElementById('sidebar-avatar').textContent = initials;
+        document.getElementById('home-user-name').textContent = name;
+
+        closeEditProfile();
+        showToast('✅ Profile updated successfully!');
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    // ============================================================
+    // LOGOUT
+    // ============================================================
+    function logout() {
+      if (confirm('Are you sure you want to log out?')) {
+        clearToken();
+        App.currentUser = null;
+        App.streak = 0;
+        showToast('👋 Logged out successfully');
+        setTimeout(() => {
+          document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+          ['signup-name', 'signup-email', 'signup-password'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.value = '';
+          });
+          showView('view-signup');
+        }, 600);
+      }
+    }
+
+    // ============================================================
+    // FILTER MODAL — sends filters to GET /api/mentors
+    // ============================================================
+    function openFilterModal() {
+      document.getElementById('filter-modal-overlay').classList.add('open');
+      updatePriceLabel();
+      updateDiscountLabel();
+    }
+
+    function closeFilterModal() {
+      document.getElementById('filter-modal-overlay').classList.remove('open');
+    }
+
+    function closeFilterIfOutside(e) {
+      if (e.target.id === 'filter-modal-overlay') closeFilterModal();
+    }
+
+    function updatePriceLabel() {
+      const min = document.getElementById('price-min')?.value || 200;
+      const max = document.getElementById('price-max')?.value || 500;
+      const el = document.getElementById('price-range-label');
+      if (el) el.textContent = `₹${min} - ₹${max}`;
+    }
+
+    function updateDiscountLabel() {
+      const val = document.getElementById('discount-range')?.value || 70;
+      const el = document.getElementById('discount-label');
+      if (el) el.textContent = `${val}%`;
+    }
+
+    function resetFilters() {
+      ['f-a1', 'f-a2', 'f-a3', 'f-b1', 'f-b2', 'f-b3', 'f-c1', 'f-c2', 'f-c3'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.checked = false;
+      });
+      document.getElementById('price-min').value = 0;
+      document.getElementById('price-max').value = 2000;
+      document.getElementById('discount-range').value = 0;
+      updatePriceLabel();
+      updateDiscountLabel();
+      renderMentors();
+      showToast('🔄 Filters reset');
+    }
+
+    function applyFilters() {
+      const checkedLevels = ['f-a1', 'f-a2', 'f-a3', 'f-b1', 'f-b2', 'f-b3', 'f-c1', 'f-c2', 'f-c3']
+        .filter(id => document.getElementById(id)?.checked)
+        .map(id => document.getElementById(id).value);
+      const priceMin = parseInt(document.getElementById('price-min').value);
+      const priceMax = parseInt(document.getElementById('price-max').value);
+
+      const params = {};
+      if (checkedLevels.length) params.level = checkedLevels.join(',');
+      if (priceMin > 0) params.price_min = priceMin;
+      if (priceMax < 2000) params.price_max = priceMax;
+
+      renderMentors(params);
+      closeFilterModal();
+    }
+
+    // ============================================================
+    // GAMES (all game logic stays local — no backend required)
+    // ============================================================
+    function startGame(type) {
+      if (type === 'reading') navTo('game-reading');
+      else if (type === 'writing') navTo('speeko-intro');
+      else if (type === 'sentence') { initSFGame(); navTo('game-sentence'); }
+    }
+
+    // Reading Game
+    function renderBooks() {
+      const fictionContainer = document.getElementById('fiction-books');
+      const nfContainer = document.getElementById('nonfiction-books');
+      if (!fictionContainer) return;
+
+      fictionContainer.innerHTML = BOOKS.fiction.map(b => `
+        <div class="book-card" onclick="openBook('${b.id}')">
+          <div class="book-cover" style="background:${b.color}20;">${b.emoji}</div>
+          <div class="book-info">
+            <div class="book-title">Title: ${b.title}</div>
+            <div class="book-footer">
+              <button class="start-reading-btn" onclick="event.stopPropagation(); openBook('${b.id}')">Start reading</button>
+              <span class="book-time">${b.time}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      nfContainer.innerHTML = BOOKS.nonfiction.map(b => `
+        <div class="book-card" onclick="openBook('${b.id}')">
+          <div class="book-cover" style="background:${b.color}20;">${b.emoji}</div>
+          <div class="book-info">
+            <div class="book-title">Title: ${b.title}</div>
+            <div class="book-footer">
+              <button class="start-reading-btn" onclick="event.stopPropagation(); openBook('${b.id}')">Start reading</button>
+              <span class="book-time">${b.time}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterBooks(q) {
+      // Keep existing filter (visual only, no backend needed for books)
+    }
+
+    function openBook(id) {
+      const all = [...BOOKS.fiction, ...BOOKS.nonfiction];
+      const book = all.find(b => b.id === id);
+      if (!book) return;
+      App.readingState = { bookId: id, page: 0, playing: false };
+      document.getElementById('reading-book-title').textContent = book.title;
+      renderReadingPage();
+      navTo('reading-book');
+    }
+
+    function renderReadingPage() {
+      const all = [...BOOKS.fiction, ...BOOKS.nonfiction];
+      const book = all.find(b => b.id === App.readingState.bookId);
+      if (!book) return;
+      const page = book.pages[App.readingState.page];
+      const lines = page.split('\n\n');
+      document.getElementById('reading-text-content').innerHTML = lines.map((l, i) => `<p style="margin-bottom:14px; ${i === 2 ? 'background:#FFF3A3; border-radius:4px; padding:4px;' : ''}">${l}</p>`).join('');
+      document.getElementById('reading-page-num').textContent = `Page ${App.readingState.page + 1} of ${book.pages.length}`;
+    }
+
+    function readingPage(dir) {
+      const all = [...BOOKS.fiction, ...BOOKS.nonfiction];
+      const book = all.find(b => b.id === App.readingState.bookId);
+      if (!book) return;
+      const newPage = App.readingState.page + dir;
+      if (newPage < 0 || newPage >= book.pages.length) { showToast(dir > 0 ? '📖 End of book!' : '📖 First page!'); return; }
+      App.readingState.page = newPage;
+      renderReadingPage();
+    }
+
+    function toggleReadingAudio() {
+      App.readingState.playing = !App.readingState.playing;
+      document.getElementById('reading-play-icon').textContent = App.readingState.playing ? '⏸' : '▶';
+      if (App.readingState.playing) {
+        showToast('🔊 Playing narration...');
+        setTimeout(() => {
+          if (App.readingState.playing) {
+            App.readingState.playing = false;
+            document.getElementById('reading-play-icon').textContent = '▶';
+            showToast('✅ Narration complete!');
+            updateStreak();
+          }
+        }, 3000);
+      }
+    }
+
+    // Writing Game
+    let wgMessages = [];
+    let wgPromptIndex = 0;
+
+    function initWritingGame() {
+      wgMessages = [];
+      wgPromptIndex = 0;
+    }
+
+    function renderWgChat() {
+      const area = document.getElementById('wg-chat-area');
+      if (!area) return;
+      area.innerHTML = wgMessages.map(msg => {
+        if (msg.type === 'ai-prompt') {
+          return `<div class="wg-prompt-area"><div class="speeko-mascot" style="font-size:2rem;flex-shrink:0;">🤖</div><div class="wg-prompt-text">${msg.text}</div></div>`;
+        } else if (msg.type === 'user') {
+          return `<div class="wg-response-area"><div class="wg-user-bubble">${msg.text}</div></div>`;
+        } else if (msg.type === 'ai-feedback') {
+          return `<div class="wg-response-area"><div class="wg-ai-feedback"><div style="font-size:2rem;flex-shrink:0;">🤖</div><div class="wg-ai-text">${msg.text}</div></div></div>`;
+        }
+        return '';
+      }).join('');
+      area.scrollTop = area.scrollHeight;
+    }
+
+    function sendWritingMsg() {
+      const input = document.getElementById('wg-input');
+      const text = input.value.trim();
+      if (!text) { showToast('Please type something first'); return; }
+
+      wgMessages.push({ type: 'user', text });
+      input.value = '';
+
+      const words = text.split(/\s+/).length;
+      const sentences = text.split(/[.!?]+/).filter(s => s.trim()).length;
+      const hasGoodGrammar = sentences > 0 && words > 5;
+      const accuracy = Math.min(95, 50 + Math.floor(words * 1.5));
+
+      renderWgChat();
+
+      setTimeout(() => {
+        const feedbacks = [
+          `Well awesome ${App.currentUser?.name || 'learner'}! I will analyze your grammar mistakes and sentence forming. Your writing shows good effort! Accuracy: ${accuracy}%`,
+          `Great work! Your sentence structure is improving. I noticed ${hasGoodGrammar ? 'good use of punctuation' : 'some room for improvement in punctuation'}. Accuracy: ${accuracy}%`,
+          `Excellent! You used ${words} words across ${sentences} sentences. Keep practicing to improve fluency!`
+        ];
+        const feedback = feedbacks[Math.floor(Math.random() * feedbacks.length)];
+        wgMessages.push({ type: 'ai-feedback', text: feedback });
+
+        wgPromptIndex = (wgPromptIndex + 1) % WRITING_PROMPTS.length;
+        if (wgMessages.filter(m => m.type === 'user').length >= 2) {
+          document.getElementById('writing-result-text').textContent = `Your written statement is ${accuracy}% accurate`;
+          navTo('writing-result');
+          updateStreak();
+        } else {
+          wgMessages.push({ type: 'ai-prompt', text: WRITING_PROMPTS[wgPromptIndex] });
+          renderWgChat();
+        }
+      }, 1000);
+    }
+
+    function toggleMic() {
+      showToast('🎤 Voice input simulation - speak now!');
+      setTimeout(() => {
+        const mockText = "I went to school every morning and learned many things.";
+        document.getElementById('wg-input').value = mockText;
+        showToast('✅ Voice captured!');
+      }, 2000);
+    }
+
+    // Sentence Forming Game
+    function initSFGame() {
+      App.gameState.sfIndex = 0;
+      App.gameState.sfAnswers = [];
+      renderSFGame();
+    }
+
+    function renderSFGame() {
+      const q = SF_QUESTIONS[App.gameState.sfIndex % SF_QUESTIONS.length];
+      const display = document.getElementById('sf-sentence-display');
+      const options = document.getElementById('sf-options');
+      if (!display || !options) return;
+
+      const sentenceParts = q.sentence.map((word, i) => {
+        if (i === q.blank) {
+          const filled = App.gameState.sfAnswers[App.gameState.sfIndex];
+          return `<span class="sf-blank" id="sf-blank-span">${filled || '______'}</span>`;
+        }
+        return `<span>${word}</span>`;
+      });
+
+      display.innerHTML = sentenceParts.join(' ');
+
+      const used = App.gameState.sfAnswers[App.gameState.sfIndex];
+      options.innerHTML = q.options.map(opt =>
+        `<button class="sf-option ${used === opt ? 'used' : ''}" onclick="selectSFOption('${opt}')">${opt}</button>`
+      ).join('');
+    }
+
+    function selectSFOption(opt) {
+      App.gameState.sfAnswers[App.gameState.sfIndex] = opt;
+      renderSFGame();
+    }
+
+    function submitSentence() {
+      const q = SF_QUESTIONS[App.gameState.sfIndex % SF_QUESTIONS.length];
+      const answer = App.gameState.sfAnswers[App.gameState.sfIndex];
+      if (!answer) { showToast('Please select an answer first'); return; }
+
+      const correct = answer === q.answer;
+      document.getElementById('sf-congrats-title').textContent = correct ? '🎉 Congrats!' : '❌ Not quite...';
+      document.getElementById('sf-congrats-msg').textContent = correct ? "Well it's correct!" : `The correct answer was "${q.answer}"`;
+
+      if (correct) updateStreak();
+      navTo('sentence-congrats');
+    }
+
+    function nextSentenceGame() {
+      App.gameState.sfIndex++;
+      App.gameState.sfAnswers[App.gameState.sfIndex] = undefined;
+      renderSFGame();
+      navTo('game-sentence');
+    }
+
+    // ============================================================
+    // COMMUNITY
+    // ============================================================
+    function renderCommunityPosts() {
+      const container = document.getElementById('community-posts');
+      if (!container) return;
+      container.innerHTML = COMMUNITY_POSTS.map(post => `
+        <div class="community-post">
+          <div class="post-author">
+            <div class="post-avatar">${post.initial}</div>
+            <div>
+              <div class="post-author-name">${post.author}</div>
+              <div class="post-time">${post.time}</div>
+            </div>
+          </div>
+          <div class="post-content">${post.content}</div>
+          <div class="post-actions">
+            <button class="post-action-btn" onclick="likePost(this)">👍 Like</button>
+            <button class="post-action-btn" onclick="showToast('💬 Reply feature coming soon!')">💬 Reply</button>
+            <button class="post-action-btn" onclick="showToast('🔗 Link copied!')">🔗 Share</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    let likedPosts = new Set();
+    function likePost(btn) {
+      if (!likedPosts.has(btn)) {
+        likedPosts.add(btn);
+        btn.textContent = '👍 Liked!';
+        btn.style.color = 'var(--primary)';
+      }
+    }
+
+    function joinCommunity() {
+      App.bookingData = { mentorId: null, slotId: null, slot: null, day: 'today' };
+      document.getElementById('payment-total').textContent = '250';
+      navTo('payment');
+      App.communityGoal = 'community';
+    }
+
+    function checkCommunityStatus() {
+      const joined = localStorage.getItem('speakeasy_community') === 'true';
+      if (joined) {
+        document.getElementById('community-locked').style.display = 'none';
+        document.getElementById('community-joined').classList.add('visible');
+      }
+    }
+
+    // ============================================================
+    // MENTOR DASHBOARD (static mock data — no backend endpoint exists)
+    // ============================================================
+    function initMentorDash() {
+      const statsContainer = document.getElementById('mentor-stats');
+      if (statsContainer) {
+        const stats = [
+          { label: 'Total Students', value: '300+', icon: '👥' },
+          { label: 'Classes Held', value: '124', icon: '🎓' },
+          { label: 'Rating', value: '4.8/5', icon: '⭐' },
+          { label: 'Revenue', value: '₹24,500', icon: '💰' }
+        ];
+        statsContainer.innerHTML = stats.map(s => `
+          <div style="background:var(--bg-light); border-radius:var(--radius-sm); padding:16px; text-align:center;">
+            <div style="font-size:1.5rem;">${s.icon}</div>
+            <div style="font-size:1.2rem; font-weight:900; color:var(--primary); margin:4px 0;">${s.value}</div>
+            <div style="font-size:0.78rem; color:var(--text-light); font-weight:600;">${s.label}</div>
+          </div>
+        `).join('');
+      }
+
+      const upcomingContainer = document.getElementById('mentor-upcoming');
+      if (upcomingContainer) {
+        const upcoming = [
+          { student: 'Mithun K', time: 'Today at 2:30 PM', topic: 'English A1' },
+          { student: 'Priya S', time: 'Tomorrow at 10:00 AM', topic: 'Grammar Basics' },
+          { student: 'Arjun M', time: 'Sat at 4:00 PM', topic: 'Speaking Practice' }
+        ];
+        upcomingContainer.innerHTML = upcoming.map(u => `
+          <div style="display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--border);">
+            <div style="width:40px; height:40px; border-radius:50%; background:var(--primary-light); display:flex; align-items:center; justify-content:center; font-size:1rem; font-weight:800; color:var(--primary);">${u.student[0]}</div>
+            <div style="flex:1;">
+              <div style="font-weight:700; font-size:0.9rem;">${u.student}</div>
+              <div style="font-size:0.8rem; color:var(--text-light);">${u.time} · ${u.topic}</div>
+            </div>
+            <button onclick="showToast('📞 Joining session with ${u.student}...')" style="background:var(--primary); color:white; border:none; border-radius:50px; padding:6px 14px; font-family:Nunito,sans-serif; font-size:0.8rem; font-weight:700; cursor:pointer;">Join</button>
+          </div>
+        `).join('');
+      }
+    }
+
+    // ============================================================
+    // CLASS OPTIONS (Mentor)
+    // ============================================================
+    function showClassOptions() {
+      document.getElementById('class-options-overlay').classList.add('open');
+    }
+    function closeClassOptions() {
+      document.getElementById('class-options-overlay').classList.remove('open');
+    }
+    function closeClassIfOutside(e) {
+      if (e.target.id === 'class-options-overlay') closeClassOptions();
+    }
+
+    // ============================================================
+    // TOAST
+    // ============================================================
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    // ============================================================
+    // WRITING GAME — override navTo to init game on entry
+    // ============================================================
+    document.getElementById('page-game-writing')?.addEventListener('transitionend', () => { });
+
+    function startWritingGame() {
+      wgMessages = [{ type: 'ai-prompt', text: WRITING_PROMPTS[0] }];
+      wgPromptIndex = 0;
+      renderWgChat();
+      document.getElementById('wg-input').value = '';
+    }
+
+    // Extend navTo with side effects
+    const _origNavTo = navTo;
+    window.navTo = function (page) {
+      _origNavTo(page);
+      if (page === 'game-writing') {
+        startWritingGame();
+      }
+      if (page === 'community') {
+        checkCommunityStatus();
+      }
+      if (page === 'payment-success') {
+        if (App.communityGoal === 'community') {
+          localStorage.setItem('speakeasy_community', 'true');
+          App.communityGoal = null;
+        }
+      }
+    };
+
+    // ============================================================
+    // KEYBOARD SHORTCUTS
+    // ============================================================
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeFilterModal();
+        closeEditProfile();
+        closeClassOptions();
+      }
+      if (e.key === 'Enter' && document.getElementById('wg-input') === document.activeElement) {
+        if (!e.shiftKey) { e.preventDefault(); sendWritingMsg(); }
+      }
+    });
+
+    // ============================================================
+    // HANDLE PAGE REFRESH — persist user state
+    // ============================================================
+    window.addEventListener('beforeunload', () => {
+      if (App.currentUser) localStorage.setItem('speakeasy_user', JSON.stringify(App.currentUser));
+    });
+
+  </script>
+</body>
+
+</html>
